@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Load test | mytikit.pk</title>
+<style>
+  :root { --ink:#06291A; --yellow:#FFC21A; --pink:#FF2E7E; --teal:#0FA3A0; --red:#E63B2E; --green:#2BD17E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--ink); color: #fff; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+  h1 { font-size: 22px; } h1 span { color: var(--yellow); }
+  h2 { font-size: 16px; margin-bottom: 10px; }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; opacity: .9; }
+  input, select { width: 100%; min-width: 0; font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,.25); background: rgba(0,0,0,.25); color: #fff; }
+  .btn { font: inherit; font-weight: 800; background: var(--yellow); color: var(--ink); border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; }
+  .btn.red { background: var(--red); color: #fff; } .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.35); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kpi { background: rgba(0,0,0,.25); border-radius: 12px; padding: 12px; }
+  .kpi small { display: block; font-size: 12px; opacity: .7; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi b { font-size: 24px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; opacity: .7; text-transform: uppercase; }
+  .bad { color: #FF9C93; } .good { color: var(--green); } .warn { color: var(--yellow); }
+  .note { font-size: 13px; opacity: .75; }
+  .verdict { font-size: 17px; font-weight: 700; }
+  canvas { width: 100%; height: 180px; display: block; }
+  .bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .3s; }
+  code { background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>mytikit<span>.pk</span> load test</h1>
+
+  <div class="card">
+    <h2>1. Unlock</h2>
+    <div class="row">
+      <input id="pw" type="password" placeholder="Admin password" aria-label="Admin password" style="flex:1;min-width:200px">
+      <button class="btn" id="unlock">Unlock</button>
+      <span class="note" id="dummy-count"></span>
+    </div>
+    <p class="note" style="margin-top:8px">Dummy bookings use emails ending <code>@loadtest.mytikit.test</code> and go into the real database (preview and live share it). Always run cleanup when you're done.</p>
+  </div>
+
+  <div class="card" id="setup" hidden>
+    <h2>2. Scenario</h2>
+    <div class="grid">
+      <label>Scenario
+        <select id="scenario">
+          <option value="rush">Booking rush</option>
+          <option value="browse">Browsing only</option>
+        </select>
+      </label>
+      <label>Virtual buyers (total)<input id="total" type="number" min="1" max="5000" value="200"></label>
+      <label>At the same time (concurrency)<input id="conc" type="number" min="1" max="300" value="25"></label>
+      <label>Ramp-up (seconds)<input id="ramp" type="number" min="0" max="300" value="10"></label>
+      <label>Passes per booking (max)<input id="maxq" type="number" min="1" max="10" value="4"></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="start">Start test</button>
+      <button class="btn ghost" id="stop" disabled>Stop</button>
+      <button class="btn red" id="cleanup">Delete all dummy bookings</button>
+    </div>
+    <p class="note" style="margin-top:8px">Booking rush: each buyer opens the event, books, submits a payment ID and reloads the ticket. Browsing only: homepage and event page loads, no bookings.<br>Start small (200 buyers, 25 at once), then step up: 500 at 50, 1000 at 100. One browser tops out around 100 to 200 parallel requests, so for bigger numbers run the page on 2 or 3 laptops at the same time.</p>
+  </div>
+
+  <div class="card" id="live" hidden>
+    <h2>3. Results</h2>
+    <div class="bar" style="margin-bottom:12px"><i id="prog"></i></div>
+    <div class="kpis">
+      <div class="kpi"><small>Buyers done</small><b id="k-done">0</b></div>
+      <div class="kpi"><small>Bookings created</small><b id="k-book">0</b></div>
+      <div class="kpi"><small>Bookings / minute</small><b id="k-bpm">0</b></div>
+      <div class="kpi"><small>Requests / sec</small><b id="k-rps">0</b></div>
+      <div class="kpi"><small>Error rate</small><b id="k-err">0%</b></div>
+      <div class="kpi"><small>Elapsed</small><b id="k-time">0s</b></div>
+    </div>
+    <canvas id="chart" width="1060" height="180" style="margin-top:14px"></canvas>
+    <p class="note">Yellow: requests per second. Pink: slowest 5% response time (p95), right axis in seconds.</p>
+    <table style="margin-top:12px">
+      <thead><tr><th>Step</th><th>Requests</th><th>OK</th><th>Failed</th><th>Median</th><th>p95</th><th>Slowest</th></tr></thead>
+      <tbody id="steps"></tbody>
+    </table>
+    <div id="errors" style="margin-top:12px"></div>
+    <p class="verdict" id="verdict" style="margin-top:14px"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  let pw = sessionStorage.getItem('mt.lt.pw') || '';
+  let running = false, stopFlag = false;
+  let stats, timeline, t0, ticker;
+
+  const auth = () => ({ 'Authorization': 'Bearer ' + pw, 'Content-Type': 'application/json' });
+
+  async function count() {
+    const r = await fetch('/api/admin-loadtest', { headers: auth() });
+    if (r.status === 401) throw new Error('Wrong password');
+    const d = await r.json();
+    $('#dummy-count').textContent = `${d.bookings || 0} dummy bookings in the database (${d.passes || 0} passes)`;
+    return d;
+  }
+
+  $('#unlock').addEventListener('click', async () => {
+    pw = $('#pw').value.trim();
+    try { await count(); sessionStorage.setItem('mt.lt.pw', pw); $('#setup').hidden = false; }
+    catch (e) { $('#dummy-count').textContent = e.message; }
+  });
+  if (pw) count().then(() => { $('#setup').hidden = false; $('#pw').value = '••••••'; }).catch(() => {});
+
+  $('#cleanup').addEventListener('click', async () => {
+    if (running) return;
+    const b = $('#cleanup'); b.disabled = true; b.textContent = 'Deleting…';
+    try {
+      const r = await fetch('/api/admin-loadtest', { method: 'POST', headers: auth(), body: JSON.stringify({ action: 'cleanup' }) });
+      const d = await r.json();
+      b.textContent = r.ok ? `Deleted ${d.deleted} dummy bookings` : (d.error || 'Failed');
+      await count();
+    } catch (e) { b.textContent = 'Failed: ' + e.message; }
+    setTimeout(() => { b.disabled = false; b.textContent = 'Delete all dummy bookings'; }, 3000);
+  });
+
+  // ---------- measuring ----------
+  function newStats() {
+    return { steps: {}, errors: {}, done: 0, booked: 0, failedBuyers: 0, reqs: 0, fails: 0 };
+  }
+  function record(step, ms, ok, errKey) {
+    const s = stats.steps[step] || (stats.steps[step] = { n: 0, ok: 0, fail: 0, times: [] });
+    s.n++; s.times.push(ms); stats.reqs++;
+    if (ok) s.ok++; else { s.fail++; stats.fails++; stats.errors[errKey] = (stats.errors[errKey] || 0) + 1; }
+    const sec = Math.floor((performance.now() - t0) / 1000);
+    const b = timeline[sec] || (timeline[sec] = { n: 0, times: [] });
+    b.n++; b.times.push(ms);
+  }
+  const pct = (arr, p) => { if (!arr.length) return 0; const a = [...arr].sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(p * a.length))]; };
+  const fmt = ms => ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : Math.round(ms) + 'ms';
+
+  async function req(step, url, opts) {
+    const start = performance.now();
+    try {
+      const r = await fetch(url, Object.assign({ cache: 'no-store' }, opts));
+      const ms = performance.now() - start;
+      let body = null; try { body = await r.json(); } catch (e) {}
+      const ok = r.ok;
+      record(step, ms, ok, ok ? '' : `${step}: HTTP ${r.status}${body && body.error ? ' ' + String(body.error).slice(0, 80) : ''}`);
+      return { ok, status: r.status, body };
+    } catch (e) {
+      record(step, performance.now() - start, false, `${step}: network error`);
+      return { ok: false, status: 0, body: null };
+    }
+  }
+
+  // ---------- dummy data ----------
+  const rnd = n => Math.floor(Math.random() * n);
+  const digits = n => Array.from({ length: n }, () => rnd(10)).join('');
+  const FIRST_F = ['Ayesha', 'Fatima', 'Sara', 'Hira', 'Zainab', 'Maryam', 'Sana', 'Amna'];
+  const FIRST_M = ['Ali', 'Ahmed', 'Bilal', 'Hamza', 'Usman', 'Saad', 'Faraz', 'Omar'];
+  const LAST = ['Khan', 'Siddiqui', 'Qureshi', 'Malik', 'Shaikh', 'Butt', 'Raza', 'Hussain'];
+  function dummyBooking(i, runId, types, maxq) {
+    const t = types[rnd(types.length)];
+    const q = 1 + rnd(maxq);
+    const attendees = Array.from({ length: q }, (_, k) => {
+      const female = k === 0 || Math.random() < .5;
+      return { name: (female ? FIRST_F : FIRST_M)[rnd(8)] + ' ' + LAST[rnd(8)], gender: female ? 'female' : 'male' };
+    });
+    return {
+      event_slug: 'karachi-eat-2027',
+      fname: 'Load', lname: 'Test ' + i,
+      phone: '03' + digits(2) + '-' + digits(7),
+      email: `lt-${runId}-${i}@loadtest.mytikit.test`,
+      cnic: digits(5) + '-' + digits(7) + '-' + digits(1),
+      items: [{ ticket_type_id: t.id, quantity: q }],
+      attendees
+    };
+  }
+
+  // ---------- one virtual buyer ----------
+  async function buyer(i, cfg) {
+    if (stopFlag) return;
+    if (cfg.scenario === 'browse') {
+      await req('Homepage list', '/api/events');
+      await req('Event page', '/api/event?slug=karachi-eat-2027');
+      stats.done++; return;
+    }
+    const ev = await req('Event page', '/api/event?slug=karachi-eat-2027');
+    if (!ev.ok || stopFlag) { stats.failedBuyers++; stats.done++; return; }
+    const types = (ev.body.ticket_types || []).filter(t => !t.sold_out);
+    if (!types.length) { stats.failedBuyers++; stats.done++; return; }
+    const bk = await req('Create booking', '/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dummyBooking(i, cfg.runId, types, cfg.maxq)) });
+    if (!bk.ok || !bk.body || !bk.body.booking_ref || stopFlag) { stats.failedBuyers++; stats.done++; return; }
+    stats.booked++;
+    await req('Submit payment', '/api/submit-payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ booking_ref: bk.body.booking_ref, txn_ref: 'LT' + digits(10) }) });
+    await req('Load ticket', '/api/bookings?ref=' + encodeURIComponent(bk.body.booking_ref));
+    stats.done++;
+  }
+
+  // ---------- runner ----------
+  async function run(cfg) {
+    let next = 0;
+    const startAt = performance.now();
+    async function lane(laneNo) {
+      // ramp: lane k starts after k/conc of the ramp time
+      const delay = cfg.conc > 1 ? (cfg.ramp * 1000) * (laneNo / cfg.conc) : 0;
+      await new Promise(r => setTimeout(r, delay));
+      while (!stopFlag) {
+        const i = next++; if (i >= cfg.total) break;
+        await buyer(i, cfg);
+      }
+    }
+    await Promise.all(Array.from({ length: cfg.conc }, (_, k) => lane(k)));
+    return performance.now() - startAt;
+  }
+
+  function paint(final) {
+    const el = (performance.now() - t0) / 1000;
+    const cfg = paint.cfg;
+    $('#prog').style.width = Math.min(100, stats.done / cfg.total * 100) + '%';
+    $('#k-done').textContent = `${stats.done} / ${cfg.total}`;
+    $('#k-book').textContent = stats.booked;
+    $('#k-bpm').textContent = el > 1 ? Math.round(stats.booked / el * 60) : 0;
+    const lastSecs = Object.keys(timeline).map(Number).filter(s => s >= Math.floor(el) - 5 && s < Math.floor(el));
+    const rps = lastSecs.length ? lastSecs.reduce((a, s) => a + timeline[s].n, 0) / lastSecs.length : 0;
+    $('#k-rps').textContent = final ? (stats.reqs / el).toFixed(1) : rps.toFixed(1);
+    const er = stats.reqs ? stats.fails / stats.reqs * 100 : 0;
+    $('#k-err').textContent = er.toFixed(1) + '%';
+    $('#k-err').className = er > 1 ? 'bad' : er > 0 ? 'warn' : 'good';
+    $('#k-time').textContent = Math.round(el) + 's';
+    $('#steps').innerHTML = Object.entries(stats.steps).map(([k, s]) => {
+      const p95 = pct(s.times, .95);
+      return `<tr><td>${k}</td><td>${s.n}</td><td>${s.ok}</td><td class="${s.fail ? 'bad' : ''}">${s.fail}</td><td>${fmt(pct(s.times, .5))}</td><td class="${p95 > 3000 ? 'bad' : p95 > 1500 ? 'warn' : ''}">${fmt(p95)}</td><td>${fmt(Math.max(...s.times))}</td></tr>`;
+    }).join('');
+    const errs = Object.entries(stats.errors).sort((a, b) => b[1] - a[1]);
+    $('#errors').innerHTML = errs.length ? '<h2>Errors</h2>' + errs.slice(0, 10).map(([k, n]) => `<div class="bad">${n} × ${k.replace(/</g, '&lt;')}</div>`).join('') : '';
+    drawChart();
+  }
+
+  function drawChart() {
+    const c = $('#chart'), g = c.getContext('2d'), W = c.width, H = c.height, P = 28;
+    g.clearRect(0, 0, W, H);
+    const secs = Object.keys(timeline).map(Number); if (!secs.length) return;
+    const maxS = Math.max(...secs, 10);
+    const rpsMax = Math.max(5, ...secs.map(s => timeline[s].n));
+    const p95s = secs.map(s => pct(timeline[s].times, .95) / 1000);
+    const latMax = Math.max(1, ...p95s);
+    g.strokeStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.moveTo(P, H - P); g.lineTo(W - P, H - P); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '11px system-ui';
+    g.fillText(rpsMax + ' req/s', 2, 12); g.fillText(latMax.toFixed(1) + 's', W - P - 4, 12); g.fillText(maxS + 's', W - P - 20, H - 8);
+    const x = s => P + (s / maxS) * (W - 2 * P);
+    const line = (vals, max, color) => {
+      g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
+      secs.forEach((s, k) => { const y = H - P - (vals[k] / max) * (H - 2 * P); k ? g.lineTo(x(s), y) : g.moveTo(x(s), y); });
+      g.stroke();
+    };
+    line(secs.map(s => timeline[s].n), rpsMax, '#FFC21A');
+    line(p95s, latMax, '#FF2E7E');
+  }
+
+  function verdict(ms, cfg) {
+    const el = ms / 1000;
+    const bookStep = stats.steps['Create booking'];
+    const er = stats.reqs ? stats.fails / stats.reqs * 100 : 0;
+    const p95 = bookStep ? pct(bookStep.times, .95) : pct(Object.values(stats.steps).flatMap(s => s.times), .95);
+    const bpm = Math.round(stats.booked / el * 60);
+    let msg, cls;
+    if (er > 2 || p95 > 5000) { cls = 'bad'; msg = `Struggling: ${er.toFixed(1)}% errors, slowest 5% took ${fmt(p95)}.`; }
+    else if (er > 0 || p95 > 2000) { cls = 'warn'; msg = `Holding, but under strain: ${er.toFixed(1)}% errors, slowest 5% took ${fmt(p95)}.`; }
+    else { cls = 'good'; msg = `Healthy: no errors, slowest 5% took ${fmt(p95)}.`; }
+    if (cfg.scenario === 'rush') msg += ` Throughput: ${stats.booked} bookings in ${Math.round(el)}s (${bpm} per minute) with ${cfg.conc} buyers at once.`;
+    else msg += ` ${stats.reqs} page loads in ${Math.round(el)}s.`;
+    $('#verdict').className = 'verdict ' + cls; $('#verdict').textContent = msg;
+  }
+
+  $('#start').addEventListener('click', async () => {
+    if (running) return;
+    const cfg = {
+      scenario: $('#scenario').value,
+      total: Math.max(1, Math.min(5000, +$('#total').value || 1)),
+      conc: Math.max(1, Math.min(300, +$('#conc').value || 1)),
+      ramp: Math.max(0, Math.min(300, +$('#ramp').value || 0)),
+      maxq: Math.max(1, Math.min(10, +$('#maxq').value || 1)),
+      runId: Date.now().toString(36)
+    };
+    running = true; stopFlag = false;
+    stats = newStats(); timeline = {}; t0 = performance.now(); paint.cfg = cfg;
+    $('#live').hidden = false; $('#verdict').textContent = 'Running…'; $('#verdict').className = 'verdict';
+    $('#start').disabled = true; $('#stop').disabled = false; $('#cleanup').disabled = true;
+    ticker = setInterval(() => paint(false), 500);
+    const ms = await run(cfg);
+    clearInterval(ticker); paint(true); verdict(ms, cfg);
+    running = false; $('#start').disabled = false; $('#stop').disabled = true; $('#cleanup').disabled = false;
+    window.__lastLoadTest = { cfg, ms, booked: stats.booked, reqs: stats.reqs, fails: stats.fails, errors: stats.errors,
+      steps: Object.fromEntries(Object.entries(stats.steps).map(([k, s]) => [k, { n: s.n, fail: s.fail, p50: Math.round(pct(s.times, .5)), p95: Math.round(pct(s.times, .95)), max: Math.round(Math.max(...s.times)) }])) };
+    count().catch(() => {});
+  });
+  $('#stop').addEventListener('click', () => { stopFlag = true; $('#stop').disabled = true; });
+})();
+</script>
+</body>
+</html>

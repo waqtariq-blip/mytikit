@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gate scanner | mytikit.pk</title>
+<style>
+  :root { --ink:#06291A; --yellow:#FFC21A; --pink:#FF2E7E; --teal:#0FA3A0; --red:#E63B2E; --paper:#FFF8EA; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--ink); color: #fff; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; gap: 12px; }
+  header b { font-size: 18px; }
+  header b span { color: var(--yellow); }
+  .meta { font-size: 13px; opacity: .75; text-align: right; }
+  button, input { font: inherit; }
+  .btn { background: var(--yellow); color: var(--ink); border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 800; font-size: 17px; cursor: pointer; min-height: 48px; }
+  .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
+  .btn.sm { padding: 8px 12px; min-height: 36px; font-size: 14px; }
+  main { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; max-width: 640px; width: 100%; margin: 0 auto; }
+  .cam { position: relative; background: #000; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; }
+  .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cam .frame { position: absolute; inset: 18%; border: 4px solid var(--yellow); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
+  .cam .off { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; }
+  .manual { display: flex; gap: 8px; }
+  .manual input { flex: 1; min-width: 0; padding: 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
+  .hint { font-size: 13px; opacity: .7; }
+  .result { border-radius: 16px; padding: 18px; color: var(--ink); background: #fff; display: none; }
+  .result.show { display: block; }
+  .result.ok { background: #2BD17E; }
+  .result.warn { background: var(--yellow); }
+  .result.bad { background: var(--red); color: #fff; }
+  .result h2 { font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -.01em; }
+  .result .sub { font-size: 18px; font-weight: 700; margin-top: 6px; }
+  .result ul { list-style: none; margin-top: 12px; display: grid; gap: 4px; font-size: 17px; font-weight: 600; }
+  .result li span { display: inline-block; min-width: 64px; font-size: 13px; font-weight: 800; text-transform: uppercase; opacity: .75; }
+  .result .small { margin-top: 10px; font-size: 13px; opacity: .8; }
+  .pin { margin: auto; width: 100%; max-width: 360px; display: grid; gap: 12px; text-align: center; padding: 24px 16px; }
+  .pin input { padding: 16px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 22px; text-align: center; letter-spacing: .2em; }
+  .err { color: #FFB4AC; font-weight: 700; min-height: 1.4em; }
+  .count { font-size: 13px; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <b>mytikit<span>.pk</span> gate</b>
+  <div class="meta"><div id="today"></div><div class="count" id="count"></div></div>
+</header>
+
+<section class="pin" id="pin-view" hidden>
+  <h1 style="font-size:24px">Enter gate PIN</h1>
+  <p class="hint">Ask the event manager for today's PIN. You enter it once on this phone.</p>
+  <input id="pin" type="password" inputmode="text" autocomplete="off" aria-label="Gate PIN">
+  <button class="btn" id="pin-go">Start scanning</button>
+  <div class="err" id="pin-err" role="alert"></div>
+</section>
+
+<main id="scan-view" hidden>
+  <div class="cam" id="cam">
+    <video id="video" playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="off" id="cam-off"><div><p style="margin-bottom:12px">Camera is off.</p><button class="btn" id="cam-start">Turn on camera</button></div></div>
+  </div>
+  <form class="manual" id="manual" autocomplete="off">
+    <input id="code" placeholder="Type or scan ref" aria-label="Booking reference" autocapitalize="characters" spellcheck="false">
+    <button class="btn" type="submit">Check</button>
+  </form>
+  <p class="hint">Works with the phone camera or a USB/Bluetooth 2D scanner (keep the cursor in the box).</p>
+  <div class="result" id="result" role="status" aria-live="assertive"></div>
+  <button class="btn ghost sm" id="lock" type="button" style="align-self:flex-start">Lock this phone</button>
+</main>
+
+<canvas id="canvas" hidden></canvas>
+<script src="assets/jsQR.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const PKEY = 'mytikit.gatePin';
+  let pin = localStorage.getItem(PKEY) || '';
+  let stream = null, busy = false, last = { code: '', at: 0 }, admitted = 0;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+  const time = iso => new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+
+  $('#today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+
+  function show(view) {
+    $('#pin-view').hidden = view !== 'pin';
+    $('#scan-view').hidden = view !== 'scan';
+    if (view === 'scan') setTimeout(() => $('#code').focus(), 50);
+    if (view === 'pin') setTimeout(() => $('#pin').focus(), 50);
+  }
+
+  function feedback(kind) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 80 : [200, 80, 200]);
+      const a = new (window.AudioContext || window.webkitAudioContext)();
+      const o = a.createOscillator(); const g = a.createGain();
+      o.frequency.value = kind === 'ok' ? 880 : 220; o.connect(g); g.connect(a.destination);
+      g.gain.value = .15; o.start(); o.stop(a.currentTime + (kind === 'ok' ? .12 : .35));
+    } catch (e) {}
+  }
+
+  function people(list) {
+    if (!list || !list.length) return '';
+    const w = list.filter(a => a.gender === 'female').length, m = list.filter(a => a.gender === 'male').length;
+    const parts = [];
+    if (w) parts.push(`${w} ${w === 1 ? 'woman' : 'women'}`);
+    if (m) parts.push(`${m} ${m === 1 ? 'man' : 'men'}`);
+    return `<ul>${list.map(a => `<li><span>${esc(a.gender || '')}</span>${esc(a.name)}</li>`).join('')}</ul><p class="small">${parts.join(', ')}</p>`;
+  }
+
+  function render(d) {
+    const r = $('#result');
+    let cls = 'bad', html = '';
+    const ref = `<p class="small">${esc(d.ref || '')}${d.event ? ' · ' + esc(d.event) : ''}${d.passes && d.passes.length ? ' · ' + esc(d.passes.join(', ')) : ''}</p>`;
+    switch (d.result) {
+      case 'ok':
+        cls = 'ok'; admitted += d.qty || 0;
+        html = `<h2>ADMIT ${d.qty}</h2><p class="sub">${esc(d.name)}</p>${people(d.attendees)}${ref}`;
+        break;
+      case 'already':
+        cls = 'warn';
+        html = `<h2>ALREADY IN</h2><p class="sub">Checked in at ${esc(time(d.checked_in_at))}. Do not admit again.</p>${people(d.attendees)}${ref}`;
+        break;
+      case 'wrong_day':
+        html = `<h2>WRONG DAY</h2><p class="sub">This pass is for ${esc((d.valid_dates || []).map(day).join(', '))}.</p>${ref}`;
+        break;
+      case 'unpaid':
+        html = `<h2>NOT PAID</h2><p class="sub">${d.status === 'payment_submitted' ? 'Payment sent but not verified yet. Send to the help desk.' : 'No payment on this booking.'}</p>${ref}`;
+        break;
+      case 'invalid':
+        html = `<h2>NOT FOUND</h2><p class="sub">No booking with this code. Check the reference or send to the help desk.</p>${ref}`;
+        break;
+      default:
+        html = `<h2>ERROR</h2><p class="sub">${esc(d.error || 'Something went wrong. Try again.')}</p>`;
+    }
+    r.className = 'result show ' + cls; r.innerHTML = html;
+    $('#count').textContent = admitted ? `${admitted} admitted on this phone` : '';
+    feedback(cls === 'ok' ? 'ok' : 'bad');
+  }
+
+  async function check(code) {
+    code = String(code || '').trim();
+    if (!code || busy) return;
+    if (code === last.code && Date.now() - last.at < 4000) return;
+    last = { code, at: Date.now() };
+    busy = true;
+    const r = $('#result'); r.className = 'result show'; r.innerHTML = '<h2>Checking…</h2>';
+    try {
+      const res = await fetch('/api/scan-ticket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, pin }) });
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 401) { last = { code: '', at: 0 }; $('#result').className = 'result'; localStorage.removeItem(PKEY); pin = ''; stopCam(); show('pin'); $('#pin-err').textContent = 'PIN not accepted. Enter it again.'; return; }
+      if (!res.ok) return render({ result: 'error', error: d.error });
+      render(d);
+    } catch (e) {
+      render({ result: 'error', error: 'No connection. Check internet and scan again.' });
+      last = { code: '', at: 0 };
+    } finally {
+      busy = false;
+      $('#code').value = ''; $('#code').focus();
+    }
+  }
+
+  $('#manual').addEventListener('submit', e => { e.preventDefault(); check($('#code').value); });
+
+  // Camera
+  const video = $('#video'), canvas = $('#canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  async function startCam() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      video.srcObject = stream; await video.play();
+      $('#cam-off').hidden = true;
+      requestAnimationFrame(tick);
+    } catch (e) {
+      $('#cam-off').innerHTML = '<div><p>Camera blocked. Allow camera access in the browser, or type the reference below.</p></div>';
+    }
+  }
+  function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('#cam-off').hidden = false; }
+  let lastFrame = 0;
+  function tick(t) {
+    if (!stream) return;
+    if (t - lastFrame > 120 && video.readyState === video.HAVE_ENOUGH_DATA && !busy) {
+      lastFrame = t;
+      const w = video.videoWidth, h = video.videoHeight, s = Math.min(w, h) * .8;
+      canvas.width = s; canvas.height = s;
+      ctx.drawImage(video, (w - s) / 2, (h - s) / 2, s, s, 0, 0, s, s);
+      const img = ctx.getImageData(0, 0, s, s);
+      const qr = jsQR(img.data, s, s, { inversionAttempts: 'dontInvert' });
+      if (qr && qr.data) check(qr.data);
+    }
+    requestAnimationFrame(tick);
+  }
+  $('#cam-start').addEventListener('click', startCam);
+
+  // PIN
+  $('#pin-go').addEventListener('click', () => {
+    const v = $('#pin').value.trim();
+    if (!v) { $('#pin-err').textContent = 'Enter the PIN.'; return; }
+    pin = v; localStorage.setItem(PKEY, v); $('#pin-err').textContent = ''; $('#pin').value = '';
+    show('scan'); startCam();
+  });
+  $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pin-go').click(); });
+  $('#lock').addEventListener('click', () => { localStorage.removeItem(PKEY); pin = ''; stopCam(); $('#result').className = 'result'; show('pin'); });
+
+  if (pin) { show('scan'); startCam(); } else show('pin');
+})();
+</script>
+</body>
+</html>

@@ -2,198 +2,305 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Checkout — mytikit.pk</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9f9f7; color: #111; min-height: 100vh; }
-.util-bar { background: #06291A; color: #a8c4b0; display: flex; align-items: center; padding: 0 40px; height: 36px; font-size: 12px; gap: 6px; }
-.util-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
-nav { background: #fff; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; padding: 0 40px; height: 64px; position: sticky; top: 0; z-index: 100; }
-.nav-logo { display: flex; align-items: center; gap: 6px; text-decoration: none; margin-right: 24px; }
-.nav-logo-text { font-size: 18px; font-weight: 700; color: #111; }
-.nav-logo-tld { color: #888; font-weight: 400; }
-.nav-back { color: #555; font-size: 14px; text-decoration: none; flex: 1; }
-.btn-mytickets { background: #06291A; color: #fff; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; margin-left: auto; }
-.steps-bar { background: #fff; border-bottom: 1px solid #e8e8e8; padding: 0 40px; display: flex; }
-.step { display: flex; align-items: center; gap: 8px; padding: 14px 20px; font-size: 13px; color: #bbb; border-bottom: 2px solid transparent; }
-.step.active { color: #06291A; border-bottom-color: #06291A; font-weight: 600; }
-.step.done { color: #888; }
-.step-num { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
-.step.active .step-num { background: #06291A; color: #fff; }
-.page-wrap { max-width: 960px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
-.form-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 28px; }
-.form-card-title { font-size: 18px; font-weight: 800; margin-bottom: 24px; }
-.form-group { margin-bottom: 18px; }
-label { display: block; font-size: 12px; font-weight: 700; color: #888; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
-input { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 11px 14px; font-size: 15px; font-family: inherit; outline: none; background: #fff; }
-input:focus { border-color: #06291A; }
-input.err { border-color: #e53e3e; }
-.err-msg { font-size: 12px; color: #e53e3e; margin-top: 4px; display: none; }
-.err-msg.show { display: block; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.btn-submit { display: block; width: 100%; background: #06291A; color: #fff; font-size: 16px; font-weight: 700; padding: 15px; border-radius: 9px; border: none; cursor: pointer; font-family: inherit; margin-top: 8px; }
-.btn-submit:hover:not(:disabled) { background: #0a3d26; }
-.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-.secure-note { text-align: center; font-size: 12px; color: #aaa; margin-top: 10px; }
-.error-banner { background: #fdf2f2; border: 1px solid #f5c6c6; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #c0392b; margin-bottom: 16px; display: none; }
-.order-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px; position: sticky; top: 80px; }
-.order-card-title { font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
-.order-event-name { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
-.order-event-meta { font-size: 13px; color: #888; padding-bottom: 14px; border-bottom: 1px solid #e8e8e8; margin-bottom: 14px; }
-.order-line { display: flex; justify-content: space-between; font-size: 14px; color: #555; margin-bottom: 7px; }
-.order-divider { border: none; border-top: 1px solid #e8e8e8; margin: 10px 0; }
-.order-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; }
-.order-total span:last-child { color: #06291A; }
-footer { background: #06291A; color: #6b9e80; padding: 28px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
-.footer-logo { font-size: 16px; font-weight: 700; color: #fff; }
-.footer-copy { color: #4a7a5a; font-size: 12px; width: 100%; }
-@media (max-width: 768px) { .page-wrap { grid-template-columns: 1fr; padding: 24px 20px; } nav, .util-bar, .steps-bar { padding-left: 20px; padding-right: 20px; } .form-row { grid-template-columns: 1fr; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06291A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='0' y='4' width='4' height='14' rx='2' fill='%23FFC21A'/%3E%3Crect x='6' y='0' width='4' height='22' rx='2' fill='%23FF2E7E'/%3E%3Crect x='12' y='6' width='4' height='10' rx='2' fill='%23FFC21A'/%3E%3Crect x='18' y='2' width='4' height='18' rx='2' fill='%230FA3A0'/%3E%3Crect x='24' y='7' width='4' height='8' rx='2' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/mt.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>Your details | mytikit.pk</title>
+<meta property="og:site_name" content="mytikit.pk">
+<meta property="og:title" content="mytikit.pk">
+<meta property="og:description" content="Concerts, festivals and comedy across Pakistan. Book in a minute, show your QR at the gate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<div class="util-bar"><span class="util-dot"></span><span>mytikit.pk</span></div>
-<nav>
-  <a href="index.html" class="nav-logo"><svg width="26" height="20" viewBox="0 0 28 22" fill="none"><rect x="0" y="4" width="4" height="14" rx="2" fill="#06291A"/><rect x="6" y="0" width="4" height="22" rx="2" fill="#06291A"/><rect x="12" y="6" width="4" height="10" rx="2" fill="#06291A"/><rect x="18" y="2" width="4" height="18" rx="2" fill="#06291A"/><rect x="24" y="7" width="4" height="8" rx="2" fill="#06291A"/></svg><span class="nav-logo-text">mytikit<span class="nav-logo-tld">.pk</span></span></a>
-  <a href="javascript:history.back()" class="nav-back">← Back</a>
-  <a href="#" class="btn-mytickets">My tickets</a>
-</nav>
-<div class="steps-bar">
-  <div class="step done"><span class="step-num">✓</span> Tickets</div>
-  <div class="step active"><span class="step-num">2</span> Your details</div>
-  <div class="step"><span class="step-num">3</span> Payment</div>
-  <div class="step"><span class="step-num">4</span> Confirmed</div>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Tickets on sale now</span></span>
+    <nav class="topbar-links" aria-label="Secondary">
+      <a href="index.html#how">How it works</a>
+      <a href="organisers.html">Sell tickets with us</a>    </nav>
+  </div>
 </div>
-<div class="page-wrap">
-  <div class="form-card">
-    <div class="form-card-title">Your details</div>
-    <div class="error-banner" id="error-banner"></div>
-    <div class="form-row">
-      <div class="form-group"><label>First name</label><input type="text" id="fname" placeholder="Ali"><div class="err-msg" id="err-fname">Required</div></div>
-      <div class="form-group"><label>Last name</label><input type="text" id="lname" placeholder="Khan"><div class="err-msg" id="err-lname">Required</div></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="mytikit.pk home">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+      <span class="logo-word">mytikit<span>.pk</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#events" data-nav="events" aria-current="page">Events</a>
+      <a href="organisers.html" data-nav="organisers">For organisers</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm wallet-btn" href="my-tickets.html" data-nav="wallet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        My tickets
+        <span class="wallet-count" aria-label="saved tickets"></span>
+      </a>
     </div>
-    <div class="form-group"><label>Phone number</label><input type="tel" id="phone" placeholder="03xx-xxxxxxx"><div class="err-msg" id="err-phone">Enter a valid Pakistani number</div></div>
-    <div class="form-group"><label>Email address</label><input type="text" id="email" placeholder="ali@example.com"><div class="err-msg" id="err-email">Enter a valid email</div></div>
-    <div class="form-group"><label>CNIC number</label><input type="text" id="cnic" placeholder="xxxxx-xxxxxxx-x" maxlength="15"><div class="err-msg" id="err-cnic">Enter valid CNIC (e.g. 42101-1234567-1)</div></div>
-    <button class="btn-submit" id="submit-btn" onclick="submitForm()">Continue to payment →</button>
-    <div class="secure-note">🔒 Your information is encrypted and secure</div>
   </div>
-  <div class="order-card">
-    <div class="order-card-title">Order summary</div>
-    <div class="order-event-name" id="s-name">Loading...</div>
-    <div class="order-event-meta" id="s-meta"></div>
-    <div id="s-lines"></div>
-    <hr class="order-divider">
-    <div class="order-line"><span>Service fee (2.5%)</span><span id="s-fee">—</span></div>
-    <hr class="order-divider">
-    <div class="order-total"><span>Total</span><span id="s-total">—</span></div>
+</header>
+<div class="jhalar" aria-hidden="true"></div>
+
+<main id="main">
+  <div class="flow-head">
+    <div class="wrap">
+      <h1 class="flow-title display">Who's going?</h1>
+      <ol class="progress" aria-label="Booking progress">
+        <li class="done"><span class="dot" aria-hidden="true">&#10003;</span>Tickets</li>
+        <li class="now" aria-current="step"><span class="dot">2</span>Your details</li>
+        <li><span class="dot">3</span>Payment</li>
+        <li><span class="dot">4</span>Your ticket</li>
+      </ol>
+    </div>
   </div>
-</div>
-<footer><div class="footer-logo">mytikit.pk</div><div class="footer-copy">© 2025 mytikit · Made in Karachi 🇵🇰</div></footer>
+
+  <section class="flow">
+    <div class="wrap">
+      <form class="panel-card" id="form" novalidate>
+        <h2>Booking details</h2>
+        <div class="banner error" id="error" role="alert" hidden></div>
+        <div class="row2">
+          <div class="field"><label for="fname">First name</label><input id="fname" autocomplete="given-name" required><div class="err">Enter your first name</div></div>
+          <div class="field"><label for="lname">Last name</label><input id="lname" autocomplete="family-name" required><div class="err">Enter your last name</div></div>
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" required>
+          <div class="hint">Format: 0300-1234567. We contact you here about this booking.</div>
+          <div class="err">Enter a Pakistani mobile number, like 0300-1234567</div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" inputmode="email" autocomplete="email" required>
+          <div class="err">Enter a valid email address</div>
+        </div>
+        <div class="field">
+          <label for="cnic">CNIC number</label>
+          <input id="cnic" inputmode="numeric" maxlength="15" required>
+          <div class="hint">Format: 42101-1234567-1. Bring this CNIC to the gate.</div>
+          <div class="err">Enter your 13-digit CNIC, like 42101-1234567-1</div>
+        </div>
+        <div id="att-wrap" hidden>
+          <h2 style="margin-top:28px;margin-bottom:6px">Who's coming</h2>
+          <p class="hint" id="att-note" style="margin-bottom:14px;color:var(--muted)"></p>
+          <div id="att-list"></div>
+          <div class="banner error" id="att-err" role="alert" hidden></div>
+        </div>
+        <button class="btn block" id="submit" type="submit">Continue to payment</button>
+        <p class="secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Sent over an encrypted connection. Used only for this booking.
+        </p>
+      </form>
+
+      <aside class="order" aria-labelledby="order-h">
+        <div class="card-poster" id="o-poster"><div class="skel" style="position:absolute;inset:0;border-radius:0"></div></div>
+        <div class="order-body">
+          <h3 id="order-h">Loading</h3>
+          <div class="where" id="o-where"></div>
+          <div id="o-lines" style="display:grid;gap:6px"></div>
+          <div class="summary">
+            <div class="sum-row"><span>Service fee (2.5%)</span><span id="o-fee"></span></div>
+            <div class="sum-total"><span>Total</span><span id="o-total" class="tabnum"></span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html" aria-label="mytikit.pk home">
+          <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+          <span class="logo-word">mytikit<span>.pk</span></span>
+        </a>
+        <p style="margin-top:12px;max-width:40ch">Book it. Show your QR. Walk in.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#events">Events</a>
+      <a href="my-tickets.html">My tickets</a>
+      <a href="organisers.html">For organisers</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">
+      <span>&copy; <span id="year">2026</span> mytikit.pk</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/mt.js"></script>
 <script>
-const params = new URLSearchParams(window.location.search);
-const eventSlug = params.get('event_slug');
-const total = parseInt(params.get('total') || 0);
-const fee = parseInt(params.get('fee') || 0);
-const items = JSON.parse(params.get('items') || '[]');
+(function () {
+  const { api, poster, fmtDate, rs, esc, $, $$, qs, wallet, snap } = MT;
+  const slug = qs.get('event_slug');
+  const total = parseInt(qs.get('total') || '0', 10);
+  const fee = parseInt(qs.get('fee') || '0', 10);
+  let items = [];
+  try { items = JSON.parse(qs.get('items') || '[]'); } catch (e) {}
+  if (!slug || !items.length) { location.href = 'index.html'; return; }
 
-// Load event name for sidebar
-fetch('/api/event?slug=' + eventSlug)
-  .then(r => r.json())
-  .then(ev => {
-    document.getElementById('s-name').textContent = ev.name || 'Event';
-    document.getElementById('s-meta').textContent = (ev.venue || '') + ' · ' + (ev.event_time || '');
+  $('#o-fee').textContent = rs(fee);
+  $('#o-total').textContent = rs(total);
 
-    const linesEl = document.getElementById('s-lines');
-    items.forEach(item => {
-      const tt = ev.ticket_types?.find(t => t.id === item.ticket_type_id);
-      if (tt) {
-        const d = document.createElement('div');
-        d.className = 'order-line';
-        d.innerHTML = `<span>${item.quantity}× ${tt.name}</span><span>Rs. ${(item.quantity * tt.price).toLocaleString()}</span>`;
-        linesEl.appendChild(d);
-      }
-    });
-  }).catch(() => {});
+  let evData = null;
+  const evReq = api.event(slug).then(ev => {
+    if (!ev || ev.error) return null;
+    evData = ev; if (!ev.slug) ev.slug = slug;
+    const pv = MT.passView(ev, items.map(i => (ev.ticket_types || []).find(x => String(x.id) === String(i.ticket_type_id))));
+    $('#o-poster').innerHTML = poster(ev, { chips: `<span class="chip">${esc(fmtDate(pv))}</span>` });
+    $('#order-h').textContent = ev.name;
+    $('#o-where').textContent = [ev.venue, pv.event_time].filter(Boolean).join(', ');
+    $('#o-lines').innerHTML = items.map(i => {
+      const t = (ev.ticket_types || []).find(x => String(x.id) === String(i.ticket_type_id));
+      return t ? `<div class="sum-row"><span>${i.quantity} &times; ${esc(t.name)}</span><span>${rs(i.quantity * t.price)}</span></div>` : '';
+    }).join('');
+    buildAttendees(ev);
+    return ev;
+  }).catch(() => null);
 
-document.getElementById('s-fee').textContent = 'Rs. ' + fee.toLocaleString();
-document.getElementById('s-total').textContent = 'Rs. ' + total.toLocaleString();
+  // ---------- pass holders (names + gender) ----------
+  const passCount = items.reduce((s, i) => s + (parseInt(i.quantity, 10) || 0), 0);
+  let needAtt = false;
+  function buildAttendees(ev) {
+    if (!ev.require_female) return;
+    needAtt = true;
+    $('#att-note').textContent = passCount === 1
+      ? 'Add the name of the person using this pass. Entry needs at least one woman per booking, so a single pass must be for a woman.'
+      : `Add a name for each of the ${passCount} passes. Every booking needs at least one woman, and your group enters together.`;
+    $('#att-list').innerHTML = Array.from({ length: passCount }, (_, i) => `
+      <div class="att-row" data-i="${i}">
+        <span class="att-n" aria-hidden="true">${i + 1}</span>
+        <div class="field" style="margin:0">
+          <label class="sr-only" for="att-${i}">Pass ${i + 1} name</label>
+          <input id="att-${i}" autocomplete="off" placeholder="" aria-label="Pass ${i + 1}: full name">
+        </div>
+        <div class="g-toggle" role="group" aria-label="Pass ${i + 1}: gender">
+          <button type="button" class="filter" data-g="female" aria-pressed="false">Female</button>
+          <button type="button" class="filter" data-g="male" aria-pressed="false">Male</button>
+        </div>
+      </div>`).join('');
+    $$('#att-list .g-toggle').forEach(g => g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      $('#att-err').hidden = true;
+    }));
+    const first = $('#att-0');
+    const mirror = () => { if (!first.dataset.edited) first.value = [$('#fname').value.trim(), $('#lname').value.trim()].filter(Boolean).join(' '); };
+    first.addEventListener('input', () => { first.dataset.edited = '1'; });
+    ['fname', 'lname'].forEach(id => $('#' + id).addEventListener('input', mirror));
+    mirror();
+    $('#att-wrap').hidden = false;
+  }
+  function readAttendees() {
+    return $$('#att-list .att-row').map(r => ({
+      name: $('input', r).value.trim(),
+      gender: ($('button[aria-pressed="true"]', r) || {}).dataset?.g || ''
+    }));
+  }
+  function attError(list) {
+    const blankName = list.findIndex(a => a.name.length < 2);
+    if (blankName >= 0) return { msg: `Add a full name for pass ${blankName + 1}.`, focus: '#att-' + blankName };
+    const noG = list.findIndex(a => !a.gender);
+    if (noG >= 0) return { msg: `Choose female or male for pass ${noG + 1}.`, focus: '#att-' + noG };
+    if (!list.some(a => a.gender === 'female')) return { msg: 'Every booking needs at least one woman to enter. Add a female pass holder.', focus: '#att-0' };
+    return null;
+  }
 
-function validate(id, fn, errId) {
-  const el = document.getElementById(id);
-  const ok = fn(el.value.trim());
-  el.classList.toggle('err', !ok);
-  document.getElementById(errId).classList.toggle('show', !ok);
-  return ok;
-}
-
-async function submitForm() {
-  const v1 = validate('fname', v => v.length > 1, 'err-fname');
-  const v2 = validate('lname', v => v.length > 1, 'err-lname');
-  const v3 = validate('phone', v => /^03\d{2}[-\s]?\d{7}$/.test(v), 'err-phone');
-  const v4 = validate('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'err-email');
-  const v5 = validate('cnic', v => /^\d{5}-\d{7}-\d$/.test(v), 'err-cnic');
-  if (!v1 || !v2 || !v3 || !v4 || !v5) return;
-
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.textContent = 'Creating booking...';
-
-  // Enrich items with unit_price from event data
-  const evData = await fetch('/api/event?slug=' + eventSlug).then(r => r.json()).catch(() => null);
-  const enrichedItems = items.map(item => {
-    const tt = evData?.ticket_types?.find(t => t.id === item.ticket_type_id);
-    return { ...item, unit_price: tt?.price || 0, subtotal: (tt?.price || 0) * item.quantity };
+  const rules = {
+    fname: v => v.length > 1,
+    lname: v => v.length > 1,
+    phone: v => /^03\d{2}-?\d{7}$/.test(v),
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    cnic: v => /^\d{5}-\d{7}-\d$/.test(v)
+  };
+  function check(id, show = true) {
+    const el = $('#' + id); const ok = rules[id](el.value.trim());
+    if (show) { el.setAttribute('aria-invalid', ok ? 'false' : 'true'); el.closest('.field').classList.toggle('ok', ok); }
+    return ok;
+  }
+  Object.keys(rules).forEach(id => {
+    const el = $('#' + id);
+    el.addEventListener('blur', () => { if (el.value.trim()) check(id); });
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+  });
+  $('#cnic').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').slice(0, 13);
+    if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+    if (v.length > 13) v = v.slice(0, 13) + '-' + v.slice(13);
+    this.value = v;
+  });
+  $('#phone').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 4) v = v.slice(0, 4) + '-' + v.slice(4);
+    this.value = v;
   });
 
+  // Prefill from the last booking on this device
   try {
-    const res = await fetch('/api/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        event_slug: eventSlug,
-        fname: document.getElementById('fname').value.trim(),
-        lname: document.getElementById('lname').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        cnic: document.getElementById('cnic').value.trim(),
-        items: enrichedItems
-      })
-    });
+    const last = JSON.parse(localStorage.getItem('mytikit.me') || 'null');
+    if (last) ['fname', 'lname', 'phone', 'email'].forEach(k => { if (last[k]) $('#' + k).value = last[k]; });
+  } catch (e) {}
 
-    const data = await res.json();
-
-    if (!res.ok || data.error) {
-      const banner = document.getElementById('error-banner');
-      banner.textContent = data.error || 'Something went wrong. Please try again.';
-      banner.style.display = 'block';
-      btn.disabled = false;
-      btn.textContent = 'Continue to payment →';
-      return;
-    }
-
-    // Booking created — go to payment
-    const p = new URLSearchParams({
-      booking_ref: data.booking_ref,
-      total: data.total,
-      event_slug: eventSlug
-    });
-    window.location.href = 'payment.html?' + p.toString();
-
-  } catch (err) {
-    document.getElementById('error-banner').textContent = 'Network error. Please check your connection and try again.';
-    document.getElementById('error-banner').style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Continue to payment →';
+  function fail(msg) {
+    const b = $('#error'); b.textContent = msg; b.hidden = false;
+    b.scrollIntoView({ block: 'center', behavior: MT.reduced ? 'auto' : 'smooth' });
+    const btn = $('#submit'); btn.disabled = false; btn.textContent = 'Continue to payment';
   }
-}
 
-document.getElementById('cnic').addEventListener('input', function() {
-  let v = this.value.replace(/\D/g, '');
-  if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
-  if (v.length > 13) v = v.slice(0, 13) + '-' + v.slice(13);
-  this.value = v.slice(0, 15);
-});
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length) { $('#' + bad[0]).focus(); return; }
+    $('#error').hidden = true;
+    let attendees;
+    if (needAtt) {
+      attendees = readAttendees();
+      const ae = attError(attendees);
+      if (ae) { const b = $('#att-err'); b.textContent = ae.msg; b.hidden = false; $(ae.focus).focus(); return; }
+    }
+    const btn = $('#submit'); btn.disabled = true; btn.textContent = 'Holding your tickets';
+
+    const ev = evData || await evReq;
+    const enriched = items.map(i => {
+      const t = ev && (ev.ticket_types || []).find(x => String(x.id) === String(i.ticket_type_id));
+      return { ...i, unit_price: t ? t.price : 0, subtotal: (t ? t.price : 0) * i.quantity };
+    });
+    const v = id => $('#' + id).value.trim();
+    const body = { event_slug: slug, fname: v('fname'), lname: v('lname'), phone: v('phone'), email: v('email'), cnic: v('cnic'), items: enriched, attendees };
+
+    try {
+      const data = await api.createBooking(body);
+      if (!data || data.error || !data.booking_ref) return fail((data && data.error) || 'We couldn\'t hold these tickets. Try again.');
+      try { localStorage.setItem('mytikit.me', JSON.stringify({ fname: body.fname, lname: body.lname, phone: body.phone, email: body.email })); } catch (e) {}
+      wallet.upsert({
+        ref: data.booking_ref, status: 'pending', total: data.total ?? total,
+        qty: items.reduce((s, i) => s + i.quantity, 0), holder: body.fname + ' ' + body.lname,
+        event: ev ? snap(MT.passView(ev, items.map(i => (ev.ticket_types || []).find(x => String(x.id) === String(i.ticket_type_id))))) : { slug },
+        attendees, heldAt: Date.now()
+      });
+      location.href = 'payment.html?' + new URLSearchParams({ booking_ref: data.booking_ref, total: data.total ?? total, event_slug: slug });
+    } catch (err) {
+      fail('No connection. Check your internet and try again. Your details are still here.');
+    }
+  });
+})();
 </script>
 </body>
 </html>

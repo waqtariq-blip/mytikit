@@ -2,162 +2,212 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payment — mytikit.pk</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9f9f7; color: #111; min-height: 100vh; }
-.util-bar { background: #06291A; color: #a8c4b0; display: flex; align-items: center; padding: 0 40px; height: 36px; font-size: 12px; gap: 6px; }
-.util-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
-nav { background: #fff; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; padding: 0 40px; height: 64px; position: sticky; top: 0; z-index: 100; }
-.nav-logo { display: flex; align-items: center; gap: 6px; text-decoration: none; margin-right: 24px; }
-.nav-logo-text { font-size: 18px; font-weight: 700; color: #111; }
-.nav-logo-tld { color: #888; font-weight: 400; }
-.nav-back { color: #555; font-size: 14px; text-decoration: none; flex: 1; }
-.btn-mytickets { background: #06291A; color: #fff; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; margin-left: auto; }
-.steps-bar { background: #fff; border-bottom: 1px solid #e8e8e8; padding: 0 40px; display: flex; }
-.step { display: flex; align-items: center; gap: 8px; padding: 14px 20px; font-size: 13px; color: #bbb; border-bottom: 2px solid transparent; }
-.step.active { color: #06291A; border-bottom-color: #06291A; font-weight: 600; }
-.step.done { color: #888; }
-.step-num { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
-.step.active .step-num { background: #06291A; color: #fff; }
-.page-wrap { max-width: 680px; margin: 0 auto; padding: 40px; }
-.timer-strip { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.timer-label { font-size: 13px; color: #888; }
-.timer-val { font-size: 24px; font-weight: 800; color: #06291A; font-variant-numeric: tabular-nums; }
-.timer-val.urgent { color: #e53e3e; }
-.amount-card { background: #fff; border: 1.5px solid #06291A; border-radius: 14px; padding: 28px; text-align: center; margin-bottom: 20px; }
-.amount-label { font-size: 12px; font-weight: 700; color: #888; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
-.amount-val { font-size: 44px; font-weight: 800; color: #06291A; letter-spacing: -1px; }
-.amount-note { font-size: 13px; color: #888; margin-top: 6px; }
-.card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
-.card-title { font-size: 15px; font-weight: 700; margin-bottom: 18px; }
-.bank-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
-.bank-row:last-of-type { border-bottom: none; }
-.bank-field-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; font-weight: 700; margin-bottom: 3px; }
-.bank-field-val { font-size: 15px; font-weight: 700; color: #111; }
-.copy-btn { background: #f5f5f5; border: 1px solid #e0e0e0; color: #555; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; }
-.copy-btn:hover { background: #eaf4ed; color: #06291A; border-color: #06291A; }
-.steps-list { font-size: 14px; color: #666; line-height: 2; margin-bottom: 20px; }
-.steps-list strong { color: #111; }
-.ref-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px; }
-.ref-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-.ref-desc { font-size: 13px; color: #888; margin-bottom: 14px; line-height: 1.6; }
-input[type=text] { width: 100%; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 11px 14px; font-size: 15px; font-family: inherit; outline: none; }
-input[type=text]:focus { border-color: #06291A; }
-input.err { border-color: #e53e3e; }
-.btn-submit { display: block; width: 100%; background: #06291A; color: #fff; font-size: 16px; font-weight: 700; padding: 15px; border-radius: 9px; border: none; cursor: pointer; font-family: inherit; margin-top: 14px; }
-.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-footer { background: #06291A; color: #6b9e80; padding: 28px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
-.footer-logo { font-size: 16px; font-weight: 700; color: #fff; }
-.footer-copy { color: #4a7a5a; font-size: 12px; width: 100%; }
-@media (max-width: 600px) { .page-wrap { padding: 24px 20px; } nav, .util-bar, .steps-bar { padding-left: 20px; padding-right: 20px; } .amount-val { font-size: 36px; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06291A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='0' y='4' width='4' height='14' rx='2' fill='%23FFC21A'/%3E%3Crect x='6' y='0' width='4' height='22' rx='2' fill='%23FF2E7E'/%3E%3Crect x='12' y='6' width='4' height='10' rx='2' fill='%23FFC21A'/%3E%3Crect x='18' y='2' width='4' height='18' rx='2' fill='%230FA3A0'/%3E%3Crect x='24' y='7' width='4' height='8' rx='2' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/mt.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>Pay for your tickets | mytikit.pk</title>
+<meta property="og:site_name" content="mytikit.pk">
+<meta property="og:title" content="mytikit.pk">
+<meta property="og:description" content="Concerts, festivals and comedy across Pakistan. Book in a minute, show your QR at the gate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<div class="util-bar"><span class="util-dot"></span><span>mytikit.pk</span></div>
-<nav>
-  <a href="index.html" class="nav-logo"><svg width="26" height="20" viewBox="0 0 28 22" fill="none"><rect x="0" y="4" width="4" height="14" rx="2" fill="#06291A"/><rect x="6" y="0" width="4" height="22" rx="2" fill="#06291A"/><rect x="12" y="6" width="4" height="10" rx="2" fill="#06291A"/><rect x="18" y="2" width="4" height="18" rx="2" fill="#06291A"/><rect x="24" y="7" width="4" height="8" rx="2" fill="#06291A"/></svg><span class="nav-logo-text">mytikit<span class="nav-logo-tld">.pk</span></span></a>
-  <a href="javascript:history.back()" class="nav-back">← Back</a>
-  <a href="#" class="btn-mytickets">My tickets</a>
-</nav>
-<div class="steps-bar">
-  <div class="step done"><span class="step-num">✓</span> Tickets</div>
-  <div class="step done"><span class="step-num">✓</span> Your details</div>
-  <div class="step active"><span class="step-num">3</span> Payment</div>
-  <div class="step"><span class="step-num">4</span> Confirmed</div>
-</div>
-<div class="page-wrap">
-  <div class="timer-strip">
-    <div><div style="font-size:14px;font-weight:700;">Seats reserved</div><div class="timer-label">Complete payment before time runs out</div></div>
-    <div class="timer-val" id="timer">10:00</div>
-  </div>
-  <div class="amount-card">
-    <div class="amount-label">Transfer exactly this amount</div>
-    <div class="amount-val" id="amount-display">Rs. 0</div>
-    <div class="amount-note">Do not round up or down — exact amount required</div>
-  </div>
-  <div class="card">
-    <div class="card-title">🏦 Meezan Bank — transfer details</div>
-    <div class="bank-row"><div><div class="bank-field-label">Account name</div><div class="bank-field-val">mytikit (Pvt) Ltd</div></div><button class="copy-btn" onclick="copyText('mytikit (Pvt) Ltd',this)">Copy</button></div>
-    <div class="bank-row"><div><div class="bank-field-label">Account number</div><div class="bank-field-val">0102-0123456789</div></div><button class="copy-btn" onclick="copyText('01020123456789',this)">Copy</button></div>
-    <div class="bank-row"><div><div class="bank-field-label">IBAN</div><div class="bank-field-val">PK36MEZN0001020123456789</div></div><button class="copy-btn" onclick="copyText('PK36MEZN0001020123456789',this)">Copy</button></div>
-    <div class="bank-row"><div><div class="bank-field-label">Bank</div><div class="bank-field-val">Meezan Bank</div></div></div>
-  </div>
-  <div class="steps-list">
-    <strong>How to pay:</strong><br>
-    1. Open your banking app (Meezan, EasyPaisa, JazzCash, or any bank)<br>
-    2. Go to <strong>Send Money / IBFT</strong><br>
-    3. Enter the account number or IBAN above<br>
-    4. Enter the <strong>exact amount</strong> shown<br>
-    5. In the reference field, write your <strong>phone number</strong><br>
-    6. Complete the transfer and enter the transaction ID below
-  </div>
-  <div class="ref-card">
-    <div class="ref-title">Transaction reference</div>
-    <div class="ref-desc">Enter the transaction ID from your bank app. This is how we match your payment to your booking.</div>
-    <input type="text" id="txn-ref" placeholder="e.g. TXN-20250614-XXXXXXX">
-    <button class="btn-submit" id="submit-btn" onclick="submitPayment()">I've completed the transfer →</button>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Tickets on sale now</span></span>
+    <nav class="topbar-links" aria-label="Secondary">
+      <a href="index.html#how">How it works</a>
+      <a href="organisers.html">Sell tickets with us</a>    </nav>
   </div>
 </div>
-<footer><div class="footer-logo">mytikit.pk</div><div class="footer-copy">© 2025 mytikit · Made in Karachi 🇵🇰</div></footer>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="mytikit.pk home">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+      <span class="logo-word">mytikit<span>.pk</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#events" data-nav="events" aria-current="page">Events</a>
+      <a href="organisers.html" data-nav="organisers">For organisers</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm wallet-btn" href="my-tickets.html" data-nav="wallet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        My tickets
+        <span class="wallet-count" aria-label="saved tickets"></span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="jhalar" aria-hidden="true"></div>
+
+<main id="main">
+  <div class="flow-head">
+    <div class="wrap">
+      <h1 class="flow-title display">Send the payment</h1>
+      <ol class="progress" aria-label="Booking progress">
+        <li class="done"><span class="dot" aria-hidden="true">&#10003;</span>Tickets</li>
+        <li class="done"><span class="dot" aria-hidden="true">&#10003;</span>Your details</li>
+        <li class="now" aria-current="step"><span class="dot">3</span>Payment</li>
+        <li><span class="dot">4</span>Your ticket</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="flow narrow">
+    <div class="wrap">
+      <div>
+        <div class="hold" id="hold">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 74 74" aria-hidden="true"><circle class="track" cx="37" cy="37" r="32"/><circle class="bar" id="ring-bar" cx="37" cy="37" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"/></svg>
+            <b id="timer" role="timer" aria-live="off">10:00</b>
+          </div>
+          <div>
+            <h2 id="hold-h">Your tickets are held</h2>
+            <p id="hold-p">Finish the transfer before the timer ends and they're yours.</p>
+          </div>
+        </div>
+
+        <div class="amount">
+          <small>Transfer exactly</small>
+          <strong id="amount">Rs. 0</strong>
+          <p>Send this exact amount so we can match it to booking <b id="ref-inline" style="color:var(--on-ink)"></b>.</p>
+        </div>
+
+        <div class="panel-card">
+          <h2>Meezan Bank account</h2>
+          <div id="bank"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>How to pay</h2>
+          <ol class="howto">
+            <li>Open any bank, EasyPaisa or JazzCash app.</li>
+            <li>Choose Send Money or IBFT, and paste the account number or IBAN above.</li>
+            <li>Enter the exact amount shown.</li>
+            <li>In the reference or purpose field, write your phone number.</li>
+            <li>Send it, then copy the transaction ID from your app's receipt.</li>
+          </ol>
+        </div>
+
+        <form class="panel-card" id="pay-form" novalidate>
+          <h2>Confirm your transfer</h2>
+          <div class="banner error" id="error" role="alert" hidden></div>
+          <div class="field">
+            <label for="txn">Transaction ID</label>
+            <input id="txn" autocomplete="off" placeholder="From your bank app's receipt" required>
+            <div class="hint">We use this to match your payment to your booking.</div>
+            <div class="err">Enter the transaction ID from your receipt</div>
+          </div>
+          <button class="btn block" id="submit" type="submit">I've sent the payment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html" aria-label="mytikit.pk home">
+          <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+          <span class="logo-word">mytikit<span>.pk</span></span>
+        </a>
+        <p style="margin-top:12px;max-width:40ch">Book it. Show your QR. Walk in.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#events">Events</a>
+      <a href="my-tickets.html">My tickets</a>
+      <a href="organisers.html">For organisers</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">
+      <span>&copy; <span id="year">2026</span> mytikit.pk</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/mt.js"></script>
 <script>
-const params = new URLSearchParams(window.location.search);
-const total = parseInt(params.get('total') || 0);
-const bookingRef = params.get('booking_ref');
+(function () {
+  const { api, rs, esc, $, $$, qs, wallet, CONFIG } = MT;
+  const ref = qs.get('booking_ref');
+  const total = parseInt(qs.get('total') || '0', 10);
+  if (!ref) { location.href = 'index.html'; return; }
 
-document.getElementById('amount-display').textContent = 'Rs. ' + total.toLocaleString();
+  $('#amount').textContent = rs(total);
+  $('#ref-inline').textContent = ref;
 
-let secs = 600;
-const timerEl = document.getElementById('timer');
-const iv = setInterval(() => {
-  secs--;
-  const m = String(Math.floor(secs / 60)).padStart(2, '0');
-  const s = String(secs % 60).padStart(2, '0');
-  timerEl.textContent = m + ':' + s;
-  if (secs <= 60) timerEl.classList.add('urgent');
-  if (secs <= 0) clearInterval(iv);
-}, 1000);
-
-function copyText(text, btn) {
-  navigator.clipboard.writeText(text).then(() => {
-    const o = btn.textContent;
-    btn.textContent = 'Copied!';
-    btn.style.color = '#06291A';
-    setTimeout(() => { btn.textContent = o; btn.style.color = ''; }, 2000);
-  });
-}
-
-async function submitPayment() {
-  const ref = document.getElementById('txn-ref').value.trim();
-  if (!ref) { document.getElementById('txn-ref').classList.add('err'); return; }
-
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  try {
-    const res = await fetch('/api/submit-payment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ booking_ref: bookingRef, txn_ref: ref })
-    });
-
-    const data = await res.json();
-    if (!res.ok || data.error) {
-      btn.disabled = false;
-      btn.textContent = 'I\'ve completed the transfer →';
-      alert(data.error || 'Something went wrong. Please try again.');
-      return;
+  const b = CONFIG.bank;
+  const rows = [['Account title', b.name, b.name], ['Account number', b.account, b.account.replace(/\D/g, '')], ['IBAN', b.iban, b.iban], ['Amount', rs(total), String(total)]];
+  $('#bank').innerHTML = rows.map(([l, v, c]) => `<div class="bank-row"><div><small>${l}</small><strong>${esc(v)}</strong></div><button type="button" class="copy" data-copy="${esc(c)}" aria-label="Copy ${l}">Copy</button></div>`).join('');
+  $$('.copy').forEach(btn => btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) {
+      const t = document.createElement('textarea'); t.value = btn.dataset.copy; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
     }
+    $$('.copy.done').forEach(x => { x.classList.remove('done'); x.textContent = 'Copy'; });
+    btn.classList.add('done'); btn.textContent = 'Copied';
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = 'Copy'; }, 2200);
+  }));
 
-    window.location.href = 'confirmation.html?booking_ref=' + bookingRef;
-  } catch (err) {
-    btn.disabled = false;
-    btn.textContent = 'I\'ve completed the transfer →';
-    alert('Network error. Please check your connection.');
+  // Hold timer survives refresh: anchored to when the booking was created on this device
+  const saved = wallet.get(ref);
+  const heldAt = (saved && saved.heldAt) || (() => {
+    const k = 'mt.hold.' + ref; let t = 0;
+    try { t = +sessionStorage.getItem(k); if (!t) { t = Date.now(); sessionStorage.setItem(k, t); } } catch (e) { t = Date.now(); }
+    return t;
+  })();
+  const end = heldAt + CONFIG.holdSeconds * 1000;
+  const C = 201.06;
+  function tick() {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    $('#timer').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    $('#ring-bar').style.strokeDashoffset = C * (1 - left / CONFIG.holdSeconds);
+    $('#ring').classList.toggle('urgent', left <= 120);
+    if (left <= 120 && left > 0) $('#hold-p').textContent = 'Under two minutes left. Finish the transfer now.';
+    if (left === 0) {
+      clearInterval(iv);
+      $('#hold').classList.add('expired');
+      $('#hold-h').textContent = 'The hold has ended';
+      $('#hold-p').textContent = 'If you\'ve already sent the money, enter the transaction ID below and we\'ll still match it. Otherwise, start a new booking.';
+    }
   }
-}
+  tick(); const iv = setInterval(tick, 1000);
+
+  $('#pay-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const input = $('#txn'); const v = input.value.trim();
+    input.setAttribute('aria-invalid', v ? 'false' : 'true');
+    if (!v) { input.focus(); return; }
+    const btn = $('#submit'); btn.disabled = true; btn.textContent = 'Sending to our team';
+    $('#error').hidden = true;
+    try {
+      const data = await api.submitPayment({ booking_ref: ref, txn_ref: v });
+      if (!data || data.error) throw new Error((data && data.error) || 'We couldn\'t record that. Check the ID and try again.');
+      wallet.upsert({ ref, status: 'payment_submitted', txn: v });
+      location.href = 'confirmation.html?booking_ref=' + encodeURIComponent(ref) + '&new=1';
+    } catch (err) {
+      const box = $('#error');
+      box.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'No connection. Check your internet and try again.';
+      box.hidden = false; btn.disabled = false; btn.textContent = 'I\'ve sent the payment';
+    }
+  });
+})();
 </script>
 </body>
 </html>

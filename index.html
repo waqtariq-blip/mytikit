@@ -2,244 +2,294 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mytikit.pk — Pakistan's clean way to find a ticket</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; }
-.util-bar { background: #06291A; color: #a8c4b0; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 36px; font-size: 12px; }
-.util-bar-left { display: flex; align-items: center; gap: 6px; }
-.util-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
-.util-bar-right { display: flex; gap: 20px; }
-.util-bar-right a { color: #a8c4b0; text-decoration: none; }
-nav { background: #fff; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; gap: 0; padding: 0 40px; height: 64px; position: sticky; top: 0; z-index: 100; }
-.nav-logo { display: flex; align-items: center; gap: 6px; text-decoration: none; margin-right: 36px; }
-.nav-logo-text { font-size: 18px; font-weight: 700; color: #111; letter-spacing: -0.3px; }
-.nav-logo-tld { color: #888; font-weight: 400; }
-.nav-links { display: flex; gap: 4px; flex: 1; }
-.nav-links a { color: #333; font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
-.nav-links a:hover { background: #f5f5f5; }
-.nav-search { flex: 1; max-width: 280px; margin: 0 20px; display: flex; align-items: center; gap: 8px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #999; }
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.btn-signin { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #333; padding: 8px 14px; border: 1px solid #e0e0e0; border-radius: 8px; text-decoration: none; background: #fff; }
-.btn-mytickets { display: flex; align-items: center; gap: 8px; background: #06291A; color: #fff; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; }
-.city-bar { border-bottom: 1px solid #e8e8e8; padding: 0 40px; display: flex; gap: 4px; align-items: center; height: 48px; }
-.city-pill { padding: 5px 14px; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; color: #555; border: 1px solid transparent; }
-.city-pill.active { background: #06291A; color: #fff; }
-.hero { background: #06291A; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 40px); padding: 80px 40px 72px; display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center; min-height: 480px; }
-.hero-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #6b9e80; margin-bottom: 16px; }
-.hero-title { font-size: clamp(44px, 5.5vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: #c8ddd0; margin-bottom: 20px; }
-.hero-title em { font-style: normal; color: #fff; }
-.hero-sub { font-size: 16px; color: #7aaa8a; line-height: 1.7; max-width: 440px; margin-bottom: 36px; }
-.hero-actions { display: flex; gap: 12px; align-items: center; }
-.btn-find { background: #fff; color: #06291A; font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 8px; text-decoration: none; }
-.btn-tonight { color: #a8c4b0; font-size: 15px; text-decoration: none; }
-.hero-card { background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); overflow: hidden; }
-.hero-card-img { height: 380px; background: linear-gradient(160deg, #5c1010 0%, #2d0a0a 60%, #0d1a0d 100%); position: relative; }
-.hero-card-badge { position: absolute; top: 14px; left: 14px; background: #c4731a; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; }
-.hero-card-info { padding: 18px 20px 20px; }
-.hero-card-date { font-size: 11px; font-weight: 700; color: #888; letter-spacing: 0.5px; margin-bottom: 4px; }
-.hero-card-title { font-size: 22px; font-weight: 800; color: #111; margin-bottom: 2px; }
-.hero-card-venue { font-size: 13px; color: #888; }
-.partner-strip { border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; padding: 0 40px; height: 52px; gap: 32px; overflow-x: auto; }
-.partner-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #bbb; flex-shrink: 0; }
-.partner-name { font-size: 14px; font-weight: 700; color: #333; text-decoration: none; white-space: nowrap; }
-.partner-name.muted { color: #aaa; font-weight: 400; font-style: italic; }
-.section { padding: 56px 40px; }
-.section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
-.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 6px; }
-.section-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #111; }
-.section-see-all { font-size: 14px; color: #06291A; text-decoration: none; font-weight: 600; }
-.section-desc { font-size: 14px; color: #888; margin-bottom: 28px; }
-.filter-row { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
-.filter-pill { padding: 7px 16px; border-radius: 100px; font-size: 14px; border: 1px solid #e0e0e0; cursor: pointer; background: #fff; color: #333; }
-.filter-pill.active { background: #06291A; color: #fff; border-color: #06291A; }
-.events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-.event-card { border-radius: 16px; overflow: hidden; border: 1px solid #e8e8e8; text-decoration: none; color: inherit; display: block; transition: box-shadow 0.2s; }
-.event-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
-.event-card-img { aspect-ratio: 3/4; position: relative; background: #06291A; }
-.event-card-img.red { background: linear-gradient(160deg, #5c1010 0%, #2d0a0a 100%); }
-.event-card-img.brown { background: linear-gradient(160deg, #5c3a00 0%, #2d1a00 100%); }
-.event-pills-row { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; align-items: center; }
-.event-date-pill { background: rgba(6,41,26,0.85); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; }
-.event-urgency-pill { background: #c4731a; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; }
-.event-card-caption { padding: 14px 16px 6px; }
-.event-card-title { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 3px; }
-.event-card-venue-cap { font-size: 12px; color: rgba(255,255,255,0.65); }
-.event-card-body { background: #fff; padding: 12px 16px 16px; }
-.event-card-cat { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #888; margin-bottom: 4px; }
-.event-card-name { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 2px; text-decoration: underline; text-underline-offset: 2px; }
-.event-card-sub { font-size: 13px; color: #888; margin-bottom: 8px; }
-.event-card-price { font-size: 14px; font-weight: 700; color: #06291A; }
-.sold-out-label { font-size: 12px; font-weight: 700; color: #e53e3e; }
-.how-section { background: #f9f9f7; padding: 56px 40px; }
-.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 32px; }
-.step-num { font-size: 36px; font-weight: 800; color: #d0e8d8; margin-bottom: 12px; }
-.step-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #111; }
-.step-desc { font-size: 14px; color: #666; line-height: 1.6; }
-footer { background: #06291A; color: #6b9e80; padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-.footer-logo { font-size: 18px; font-weight: 700; color: #fff; }
-.footer-links { display: flex; gap: 24px; }
-.footer-links a { color: #6b9e80; font-size: 13px; text-decoration: none; }
-.footer-copy { color: #4a7a5a; font-size: 12px; width: 100%; }
-.loading { color: #888; font-size: 14px; padding: 40px 0; }
-@media (max-width: 900px) { .events-grid { grid-template-columns: repeat(2, 1fr); } .steps-grid { grid-template-columns: repeat(2, 1fr); } .hero { grid-template-columns: 1fr; } .hero-card { display: none; } }
-@media (max-width: 600px) { nav, .util-bar, .city-bar, .section, .hero, footer, .how-section { padding-left: 20px; padding-right: 20px; } .events-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .nav-links, .nav-search { display: none; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06291A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='0' y='4' width='4' height='14' rx='2' fill='%23FFC21A'/%3E%3Crect x='6' y='0' width='4' height='22' rx='2' fill='%23FF2E7E'/%3E%3Crect x='12' y='6' width='4' height='10' rx='2' fill='%23FFC21A'/%3E%3Crect x='18' y='2' width='4' height='18' rx='2' fill='%230FA3A0'/%3E%3Crect x='24' y='7' width='4' height='8' rx='2' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/mt.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>mytikit.pk: tickets for concerts, festivals and comedy</title>
+<meta property="og:site_name" content="mytikit.pk">
+<meta property="og:title" content="mytikit.pk">
+<meta property="og:description" content="Concerts, festivals and comedy across Pakistan. Book in a minute, show your QR at the gate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Book tickets for concerts, food festivals, qawwali and comedy across Pakistan. Show your QR at the gate.">
 </head>
 <body>
-<div class="util-bar">
-  <div class="util-bar-left"><span class="util-dot"></span><span id="util-count">Events on sale · Karachi</span></div>
-  <div class="util-bar-right"><a href="#">For organisers</a><a href="#">Help</a><a href="#">English · اردو</a><a href="#">Rs. PKR</a></div>
-</div>
-<nav>
-  <a href="index.html" class="nav-logo">
-    <svg width="28" height="22" viewBox="0 0 28 22" fill="none"><rect x="0" y="4" width="4" height="14" rx="2" fill="#06291A"/><rect x="6" y="0" width="4" height="22" rx="2" fill="#06291A"/><rect x="12" y="6" width="4" height="10" rx="2" fill="#06291A"/><rect x="18" y="2" width="4" height="18" rx="2" fill="#06291A"/><rect x="24" y="7" width="4" height="8" rx="2" fill="#06291A"/></svg>
-    <span class="nav-logo-text">mytikit<span class="nav-logo-tld">.pk</span></span>
-  </a>
-  <div class="nav-links"><a href="#">Events</a><a href="#">Concerts</a><a href="#">Sports</a><a href="#">Theatre</a><a href="#">Cinema</a></div>
-  <div class="nav-search"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search events...</div>
-  <div class="nav-actions">
-    <a href="#" class="btn-signin">Sign in</a>
-    <a href="#" class="btn-mytickets">My tickets</a>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Tickets on sale now</span></span>
+    <nav class="topbar-links" aria-label="Secondary">
+      <a href="index.html#how">How it works</a>
+      <a href="organisers.html">Sell tickets with us</a>    </nav>
   </div>
-</nav>
-<div class="city-bar">
-  <a href="#" class="city-pill active">Karachi</a>
-  <a href="#" class="city-pill">Lahore</a>
-  <a href="#" class="city-pill">Islamabad</a>
 </div>
-<div class="hero">
-  <div>
-    <div class="hero-label">This week in Karachi</div>
-    <h1 class="hero-title">Your weekend<br>starts <em>here.</em></h1>
-    <p class="hero-sub">Concerts, comedy, theatre. Real seats, real tickets, ten-minute checkout — no banner ads, no surprise fees.</p>
-    <div class="hero-actions">
-      <a href="#events" class="btn-find">Find tickets →</a>
-      <a href="#events" class="btn-tonight">What's on tonight</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="mytikit.pk home">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+      <span class="logo-word">mytikit<span>.pk</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#events" data-nav="events" aria-current="page">Events</a>
+      <a href="organisers.html" data-nav="organisers">For organisers</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm wallet-btn" href="my-tickets.html" data-nav="wallet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        My tickets
+        <span class="wallet-count" aria-label="saved tickets"></span>
+      </a>
     </div>
   </div>
-  <div class="hero-card">
-    <div class="hero-card-img"><div class="hero-card-badge">FEW LEFT</div></div>
-    <div class="hero-card-info">
-      <div class="hero-card-date">SAT · 14 JUN · 8:00PM · CONCERT · KARACHI</div>
-      <div class="hero-card-title">Atif Aslam Live</div>
-      <div class="hero-card-venue">National Stadium</div>
+</header>
+<div class="jhalar" aria-hidden="true"></div>
+
+<main id="main">
+  <section class="hero on-ink">
+    <div class="wrap">
+      <div>
+        <h1 class="hero-title display painted" id="hero-title">
+          <span class="line"><span>Chalo,</span></span>
+          <span class="line"><span>Karachi.</span></span>
+        </h1>
+        <p class="hero-sub">Concerts, food festivals, qawwali and comedy across the city.</p>
+        <form class="hero-search" role="search" id="search-form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="q">Search events</label>
+          <input id="q" type="search" placeholder="Search an artist, festival or venue" autocomplete="off">
+          <button class="btn sm" type="submit">Search</button>
+        </form>
+      </div>
+
+      <div class="tilt-stage" id="feature-stage">
+        <a class="ticket" id="feature" href="#events" aria-label="Featured event">
+          <div class="ticket-glare" aria-hidden="true"></div>
+          <div class="ticket-poster skel" style="border-radius:0"></div>
+          <div class="ticket-perf" aria-hidden="true"><span></span></div>
+          <div class="ticket-stub">
+            <div><div class="skel" style="height:24px;width:200px;margin-bottom:8px"></div><div class="skel" style="height:16px;width:140px"></div></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" id="ticker" aria-label="Events on sale" hidden>
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <section class="section" id="events" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2" id="events-h">On sale now</h2>
+          <p id="events-desc">Loading events</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite">
+        <div class="skel skel-card"></div><div class="skel skel-card"></div><div class="skel skel-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mint" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2" id="how-h">From browsing to the gate in four steps</h2>
+          <p>No account, no app download, no surprise fees at the end.</p>
+        </div>
+      </div>
+      <ol class="steps" style="list-style:none">
+        <li class="step"><div class="step-n">1</div><h3>Pick your tickets</h3><p>Choose the event, ticket type and how many. You see the full price with the 2.5% service fee before you continue.</p></li>
+        <li class="step"><div class="step-n">2</div><h3>Add your details</h3><p>Name, phone, email and CNIC. That's it.</p></li>
+        <li class="step"><div class="step-n">3</div><h3>Pay by bank transfer</h3><p>Send the exact amount from any bank, EasyPaisa or JazzCash app. Your tickets are held for 10 minutes.</p></li>
+        <li class="step"><div class="step-n">4</div><h3>Show your QR at the gate</h3><p>Your QR goes live once we verify your payment, and stays in My tickets on your phone.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html" aria-label="mytikit.pk home">
+          <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+          <span class="logo-word">mytikit<span>.pk</span></span>
+        </a>
+        <p style="margin-top:12px;max-width:40ch">Book it. Show your QR. Walk in.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#events">Events</a>
+      <a href="my-tickets.html">My tickets</a>
+      <a href="organisers.html">For organisers</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">
+      <span>&copy; <span id="year">2026</span> mytikit.pk</span>
     </div>
   </div>
-</div>
-<div class="partner-strip">
-  <span class="partner-label">Selling tickets for</span>
-  <a href="#" class="partner-name">PSL</a>
-  <a href="#" class="partner-name">Coke Studio</a>
-  <a href="#" class="partner-name muted">NAPA</a>
-  <a href="#" class="partner-name">LUMS Arts</a>
-  <a href="#" class="partner-name">PCB</a>
-  <a href="#" class="partner-name">Karachi Eat</a>
-</div>
-<div class="section" id="events">
-  <div class="section-label">This Weekend</div>
-  <div class="section-header">
-    <h2 class="section-title">Events in Karachi</h2>
-    <a href="#" class="section-see-all" id="see-all-link">See all events →</a>
-  </div>
-  <p class="section-desc" id="events-desc">Loading events...</p>
-  <div class="filter-row">
-    <span class="filter-pill active">All</span>
-    <span class="filter-pill">Concerts</span>
-    <span class="filter-pill">Comedy</span>
-  </div>
-  <div class="events-grid" id="events-grid">
-    <div class="loading">Loading events...</div>
-  </div>
-</div>
-<div class="how-section">
-  <div class="section-label">Simple process</div>
-  <h2 class="section-title">How mytikit works</h2>
-  <div class="steps-grid">
-    <div><div class="step-num">01</div><div class="step-title">Pick your event</div><div class="step-desc">Browse events, choose your ticket type and quantity. No account needed.</div></div>
-    <div><div class="step-num">02</div><div class="step-title">Enter your details</div><div class="step-desc">Name, phone, email, CNIC. Nothing more.</div></div>
-    <div><div class="step-num">03</div><div class="step-title">Pay via bank transfer</div><div class="step-desc">Transfer to our Meezan Bank account. Seats held for 10 minutes.</div></div>
-    <div><div class="step-num">04</div><div class="step-title">Get your e-ticket</div><div class="step-desc">QR code via WhatsApp and email once payment is verified.</div></div>
-  </div>
-</div>
-<footer>
-  <div class="footer-logo">mytikit.pk</div>
-  <div class="footer-links"><a href="#">About</a><a href="#">For organisers</a><a href="#">Help</a><a href="#">Terms</a><a href="#">Privacy</a></div>
-  <div class="footer-copy">© 2025 mytikit · Made in Karachi 🇵🇰</div>
 </footer>
+
+<script src="assets/mt.js"></script>
 <script>
-function formatDate(dateStr) {
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
-}
+(function () {
+  const { api, poster, countdown, tilt, eventStart, fmtDate, minPrice, stockInfo, rs, esc, $, $$ } = MT;
+  let events = [];
+  let filterCat = 'All';
+  let query = '';
 
-function renderEvents(events) {
-  const grid = document.getElementById('events-grid');
-  const desc = document.getElementById('events-desc');
-  const util = document.getElementById('util-count');
-  const seeAll = document.getElementById('see-all-link');
+  // Hero paint-in once fonts are ready
+  const title = $('#hero-title');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => title.classList.add('go'));
+  setTimeout(() => title.classList.add('go'), 1200);
 
-  desc.textContent = `${events.length} event${events.length !== 1 ? 's' : ''} on sale right now. Sorted by what's actually selling.`;
-  util.textContent = `${events.length} Event${events.length !== 1 ? 's' : ''} on sale · Karachi`;
-  seeAll.textContent = `See all ${events.length} events →`;
+  function upcoming(list) {
+    // The API decides what is on sale; we only order it. Soonest upcoming first, anything past at the end.
+    const now = Date.now() - 6 * 36e5;
+    const t = e => { const d = eventStart(e); return d ? d.getTime() : Infinity; };
+    return list.slice().sort((a, b) => {
+      const pa = t(a) < now, pb = t(b) < now;
+      return pa === pb ? t(a) - t(b) : pa ? 1 : -1;
+    });
+  }
 
-  if (!events.length) { grid.innerHTML = '<p style="color:#888">No events on sale right now. Check back soon.</p>'; return; }
+  function chipsFor(ev) {
+    let c = `<span class="chip">${esc(fmtDate(ev))}</span>`;
+    const st = ev._stock;
+    if (st && st.soldOut) c += '<span class="chip hot">Sold out</span>';
+    else if (st && st.low) c += `<span class="chip hot">Only ${st.lowest} left</span>`;
+    return c;
+  }
 
-  grid.innerHTML = events.map(ev => {
-    const dateLabel = formatDate(ev.event_date);
-    const isLow = false; // will come from ticket_types in future
-    return `
-      <a href="event.html?slug=${ev.slug}" class="event-card">
-        <div class="event-card-img ${ev.image_class || 'red'}">
-          <div class="event-pills-row">
-            <span class="event-date-pill">${dateLabel}</span>
-            ${isLow ? '<span class="event-urgency-pill">FEW LEFT</span>' : ''}
-          </div>
-          <div class="event-card-caption">
-            <div class="event-card-title">${ev.name}</div>
-            <div class="event-card-venue-cap">${ev.venue} · ${ev.event_time}</div>
-          </div>
+  function cardHTML(ev) {
+    const p = ev._min;
+    const st = ev._stock;
+    return `<a class="card" href="event.html?slug=${encodeURIComponent(ev.slug)}" data-slug="${esc(ev.slug)}">
+      <div class="card-poster">${poster(ev, { chips: chipsFor(ev) })}</div>
+      <div class="card-body">
+        <div class="card-title">${esc(ev.name)}</div>
+        <div class="card-meta">${esc(ev.venue || '')}${ev.event_time ? ', ' + esc(ev.event_time) : ''}</div>
+        <div class="card-foot">
+          <span class="price">${p != null ? `<small>from</small>${rs(p)}` : (st && st.soldOut ? 'Sold out' : '<small>prices loading</small>')}</span>
+          ${st && st.low && !st.soldOut ? `<span class="stock-line">Selling fast</span>` : ''}
         </div>
-        <div class="event-card-body">
-          <div class="event-card-cat">${ev.category} · ${ev.city}</div>
-          <div class="event-card-name">${ev.name}</div>
-          <div class="event-card-sub">${ev.venue} · ${ev.event_time}</div>
-          <div class="event-card-price">From Rs. —</div>
+      </div>
+    </a>`;
+  }
+
+  function renderGrid() {
+    const q = query.trim().toLowerCase();
+    const list = events.filter(e => (filterCat === 'All' || e.category === filterCat) &&
+      (!q || [e.name, e.venue, e.category, e.city].join(' ').toLowerCase().includes(q)));
+    const grid = $('#grid');
+    if (!events.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Nothing on sale right now</h2><p>New events go on sale every week. Check back soon, or follow us to hear first.</p></div>';
+      return;
+    }
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h2>No events match "${esc(query || filterCat)}"</h2><p>Try a different word or clear the filter.</p><button class="btn ghost" id="clear">Show all events</button></div>`;
+      $('#clear').onclick = () => { query = ''; $('#q').value = ''; setFilter('All'); };
+      return;
+    }
+    grid.innerHTML = list.map(cardHTML).join('');
+  }
+
+  function setFilter(cat) {
+    filterCat = cat;
+    $$('#filters .filter').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    renderGrid();
+  }
+
+  function renderFilters() {
+    const cats = ['All', ...new Set(events.map(e => e.category).filter(Boolean))];
+    if (cats.length < 3) { $('#filters').innerHTML = ''; return; }
+    $('#filters').innerHTML = cats.map(c => `<button class="filter" data-cat="${esc(c)}" aria-pressed="${c === filterCat}">${esc(c)}</button>`).join('');
+    $$('#filters .filter').forEach(b => b.onclick = () => setFilter(b.dataset.cat));
+  }
+
+  function renderTicker() {
+    if (!events.length) return;
+    const items = events.map(e => {
+      const st = e._stock; const p = e._min;
+      const tail = st && st.soldOut ? '<span class="left">Sold out</span>'
+        : st && st.low ? `<span class="left">${st.lowest} left</span>`
+        : p != null ? `from ${rs(p)}` : '';
+      return `<a class="ticker-item" href="event.html?slug=${encodeURIComponent(e.slug)}"><b>${esc(e.name)}</b><span>${esc(fmtDate(e))}</span>${tail ? `<span>${tail}</span>` : ''}<i class="sep" aria-hidden="true"></i></a>`;
+    }).join('');
+    let set = items; while ((set.match(/ticker-item/g) || []).length < 6) set += items;
+    const track = $('#ticker-track');
+    track.innerHTML = set + set.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+    track.style.setProperty('--dur', Math.max(24, (set.match(/ticker-item/g) || []).length * 6) + 's');
+    $('#ticker').hidden = false;
+  }
+
+  function renderFeature() {
+    const ev = events.find(e => !(e._stock && e._stock.soldOut)) || events[0];
+    const el = $('#feature');
+    if (!ev) { $('#feature-stage').hidden = true; return; }
+    const p = ev._min;
+    el.href = 'event.html?slug=' + encodeURIComponent(ev.slug);
+    el.setAttribute('aria-label', ev.name + ', ' + fmtDate(ev, 'long'));
+    el.innerHTML = `<div class="ticket-glare" aria-hidden="true"></div>
+      <div class="ticket-poster">${poster(ev, { chips: chipsFor(ev) })}</div>
+      <div class="ticket-perf" aria-hidden="true"><span></span></div>
+      <div class="ticket-stub">
+        <div>
+          <div class="ticket-name">${esc(ev.name)}</div>
+          <div class="ticket-where">${esc(ev.venue || '')}</div>
         </div>
-      </a>`;
-  }).join('');
+        <div class="ticket-from">${p != null ? `<small>from</small><strong>${rs(p)}</strong>` : ''}</div>
+      </div>
+      <div style="padding:0 22px 22px"><div class="countdown light compact" id="feature-cd"></div></div>`;
+    const start = eventStart(ev);
+    if (start && start > Date.now()) countdown($('#feature-cd'), start); else $('#feature-cd').remove();
+    tilt(el, 9);
+  }
 
-  // Fetch min prices for each event
-  events.forEach(ev => {
-    fetch(`/api/event?slug=${ev.slug}`)
-      .then(r => r.json())
-      .then(data => {
-        if (data.ticket_types?.length) {
-          const minPrice = Math.min(...data.ticket_types.map(t => t.price));
-          const cards = grid.querySelectorAll(`a[href="event.html?slug=${ev.slug}"] .event-card-price`);
-          cards.forEach(c => c.textContent = `From Rs. ${minPrice.toLocaleString()}`);
-          // Low availability badge
-          const anyLow = data.ticket_types.some(t => t.available > 0 && t.available <= 20);
-          if (anyLow) {
-            const pillRows = grid.querySelectorAll(`a[href="event.html?slug=${ev.slug}"] .event-pills-row`);
-            pillRows.forEach(r => {
-              if (!r.querySelector('.event-urgency-pill')) {
-                r.insertAdjacentHTML('beforeend', '<span class="event-urgency-pill">FEW LEFT</span>');
-              }
-            });
-          }
-        }
-      }).catch(() => {});
-  });
-}
+  function renderAll() {
+    $('#events-desc').textContent = events.length
+      ? `${events.length} event${events.length === 1 ? '' : 's'} on sale, soonest first.`
+      : 'No events on sale right now.';
+    $('#live-text').textContent = events.length ? `${events.length} event${events.length === 1 ? '' : 's'} on sale now` : 'Tickets on sale now';
+    renderFilters(); renderGrid(); renderTicker(); renderFeature();
+  }
 
-fetch('/api/events')
-  .then(r => r.json())
-  .then(renderEvents)
-  .catch(() => {
-    document.getElementById('events-grid').innerHTML = '<p style="color:#888">Unable to load events. Please refresh.</p>';
+  api.events().then(list => {
+    if (!Array.isArray(list)) throw new Error(list && list.error);
+    events = upcoming(list);
+    renderAll();
+    // Prices and stock come from each event's ticket types
+    return Promise.all(events.map(ev => api.event(ev.slug).then(d => {
+      if (d && d.ticket_types) { ev.ticket_types = d.ticket_types; ev._min = minPrice(d); ev._stock = stockInfo(d); }
+    }).catch(() => {})));
+  }).then(() => { if (events.length) renderAll(); })
+    .catch(() => {
+      $('#events-desc').textContent = '';
+      $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Events didn\'t load</h2><p>Check your connection and refresh the page. If it keeps happening, message us on WhatsApp.</p><button class="btn" onclick="location.reload()">Refresh</button></div>';
+      $('#feature-stage').hidden = true;
+    });
+
+  $('#search-form').addEventListener('submit', e => {
+    e.preventDefault(); query = $('#q').value; renderGrid();
+    document.getElementById('events').scrollIntoView({ behavior: MT.reduced ? 'auto' : 'smooth' });
   });
+  $('#q').addEventListener('input', e => { query = e.target.value; if (events.length) renderGrid(); });
+})();
 </script>
 </body>
 </html>

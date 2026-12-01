@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06291A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='0' y='4' width='4' height='14' rx='2' fill='%23FFC21A'/%3E%3Crect x='6' y='0' width='4' height='22' rx='2' fill='%23FF2E7E'/%3E%3Crect x='12' y='6' width='4' height='10' rx='2' fill='%23FFC21A'/%3E%3Crect x='18' y='2' width='4' height='18' rx='2' fill='%230FA3A0'/%3E%3Crect x='24' y='7' width='4' height='8' rx='2' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/mt.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>My tickets | mytikit.pk</title>
+<meta property="og:site_name" content="mytikit.pk">
+<meta property="og:title" content="mytikit.pk">
+<meta property="og:description" content="Concerts, festivals and comedy across Pakistan. Book in a minute, show your QR at the gate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<script src="assets/qrcode.min.js"></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Tickets on sale now</span></span>
+    <nav class="topbar-links" aria-label="Secondary">
+      <a href="index.html#how">How it works</a>
+      <a href="organisers.html">Sell tickets with us</a>    </nav>
+  </div>
+</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="mytikit.pk home">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+      <span class="logo-word">mytikit<span>.pk</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#events" data-nav="events">Events</a>
+      <a href="organisers.html" data-nav="organisers">For organisers</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm wallet-btn" href="my-tickets.html" data-nav="wallet" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        My tickets
+        <span class="wallet-count" aria-label="saved tickets"></span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="jhalar" aria-hidden="true"></div>
+
+<main id="main">
+  <section class="wallet-head on-ink">
+    <div class="wrap">
+      <h1 class="display painted">My tickets</h1>
+      <p>Every booking you make on this phone lands here. Tap Show at gate when you arrive and your QR fills the screen.</p>
+      <form class="lookup" id="lookup">
+        <label class="sr-only" for="ref">Booking reference</label>
+        <input id="ref" placeholder="Have a booking ref? e.g. MYT-7KQ2PX" autocomplete="off" maxlength="16">
+        <button class="btn" type="submit">Add ticket</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wallet">
+    <div class="wrap">
+      <div id="upcoming-wrap">
+        <div class="section-head" id="up-head" hidden><h2 class="h2">Coming up</h2></div>
+        <div class="wallet-grid" id="upcoming"></div>
+      </div>
+      <div id="past-wrap" hidden style="margin-top:56px">
+        <div class="section-head"><h2 class="h2" style="font-size:28px">Past events</h2></div>
+        <div class="wallet-grid" id="past"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html" aria-label="mytikit.pk home">
+          <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+          <span class="logo-word">mytikit<span>.pk</span></span>
+        </a>
+        <p style="margin-top:12px;max-width:40ch">Book it. Show your QR. Walk in.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#events">Events</a>
+      <a href="my-tickets.html">My tickets</a>
+      <a href="organisers.html">For organisers</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">
+      <span>&copy; <span id="year">2026</span> mytikit.pk</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/mt.js"></script>
+<script>
+(function () {
+  const { api, wallet, poster, statusOf, eventStart, fmtDate, rs, esc, $, $$, gate, whatsappShare, downloadIcs, toast } = MT;
+
+  function when(ev) {
+    const d = eventStart(ev); if (!d) return '';
+    const days = Math.round((new Date(d.toDateString()) - new Date(new Date().toDateString())) / 864e5);
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Tomorrow';
+    if (days > 1 && days < 60) return `In ${days} days`;
+    return fmtDate(ev);
+  }
+
+  function card(t, past) {
+    const ev = t.event || {};
+    const st = statusOf(t.status);
+    const chip = !past && ev.event_date ? `<span class="chip ${when(ev) === 'Today' ? 'yellow' : ''}">${esc(when(ev))}</span>` : '';
+    return `<article class="ticket wcard" data-ref="${esc(t.ref)}" ${past ? 'style="opacity:.7"' : ''}>
+      <div class="ticket-poster">${poster(ev.name ? ev : { name: t.ref, image_class: 'green' }, { chips: chip })}</div>
+      <div class="ticket-perf" aria-hidden="true"><span></span></div>
+      <div class="wcard-body">
+        <h3>${esc(ev.name || 'Booking ' + t.ref)}</h3>
+        <div class="where">${esc([fmtDate(ev, 'long'), ev.venue].filter(Boolean).join(', '))}</div>
+        <div class="wcard-row">
+          <span class="status ${st.key}">${st.label}</span>
+          <span class="small muted">${t.qty ? `${t.qty} ${t.qty === 1 ? 'person' : 'people'}` : ''}${t.total != null ? `, ${rs(t.total)}` : ''}</span>
+        </div>
+        <div class="wcard-actions">
+          ${past ? '' : `<button class="btn sm" data-act="gate">Show at gate</button>`}
+          ${st.step === 1 && !past ? `<a class="btn sm pink" href="payment.html?${new URLSearchParams({ booking_ref: t.ref, total: t.total || 0, event_slug: ev.slug || '' })}">Finish payment</a>` : ''}
+          <a class="btn sm ghost" href="confirmation.html?booking_ref=${encodeURIComponent(t.ref)}">Details</a>
+          ${past ? '' : `<a class="btn sm ghost" href="${whatsappShare(t)}" target="_blank" rel="noopener" aria-label="Send ${esc(ev.name || 'ticket')} to WhatsApp">WhatsApp</a>
+          <button class="btn sm ghost" data-act="cal">Calendar</button>`}
+          <button class="btn sm ghost" data-act="remove" aria-label="Remove ${esc(ev.name || t.ref)} from this phone" style="margin-left:auto">Remove</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const all = wallet.list();
+    const now = Date.now() - 12 * 36e5;
+    const isPast = t => { const d = eventStart(t.event || {}); return d && d.getTime() < now; };
+    const up = all.filter(t => !isPast(t)).sort((a, b) => (eventStart(a.event || {}) || Infinity) - (eventStart(b.event || {}) || Infinity));
+    const past = all.filter(isPast);
+
+    if (!all.length) {
+      $('#up-head').hidden = true;
+      $('#upcoming').innerHTML = `<div class="empty" style="grid-column:1/-1">
+        <h2>No tickets on this phone yet</h2>
+        <p>Book an event and it shows up here automatically. Booked on another device? Enter your booking reference above.</p>
+        <a class="btn" href="index.html#events">Find something to do</a></div>`;
+    } else {
+      $('#up-head').hidden = !up.length;
+      $('#upcoming').innerHTML = up.length ? up.map(t => card(t, false)).join('')
+        : '<div class="empty" style="grid-column:1/-1"><h2>Nothing coming up</h2><p>Your past bookings are below.</p><a class="btn" href="index.html#events">Find your next event</a></div>';
+    }
+    $('#past-wrap').hidden = !past.length;
+    $('#past').innerHTML = past.map(t => card(t, true)).join('');
+
+    $$('.wcard').forEach(el => {
+      const ref = el.dataset.ref;
+      el.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+        const t = wallet.get(ref); if (!t) return;
+        if (b.dataset.act === 'gate') gate(t);
+        if (b.dataset.act === 'cal') downloadIcs(t);
+        if (b.dataset.act === 'remove') {
+          if (b.dataset.armed) { wallet.remove(ref); render(); toast('Removed. Add it back any time with ' + ref); return; }
+          b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; b.classList.add('pink');
+          setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Remove'; b.classList.remove('pink'); } }, 3500);
+        }
+      }));
+    });
+  }
+
+  async function sync(ref) {
+    const b = await api.booking(ref);
+    if (!b || b.error) return false;
+    const prev = wallet.get(ref);
+    const next = wallet.fromBooking(ref, b);
+    wallet.upsert(Object.assign({}, prev || {}, next));
+    return true;
+  }
+
+  render();
+  Promise.all(wallet.list().filter(t => statusOf(t.status).step < 3).map(t => sync(t.ref).catch(() => false)))
+    .then(r => { if (r.length) render(); });
+
+  $('#lookup').addEventListener('submit', async e => {
+    e.preventDefault();
+    const ref = $('#ref').value.trim().toUpperCase();
+    if (!/^[A-Z0-9-]{5,24}$/.test(ref)) { toast('Enter the booking reference from your WhatsApp or email'); return; }
+    if (wallet.get(ref)) { toast('That ticket is already here'); return; }
+    const ok = await sync(ref).catch(() => false);
+    if (ok) { $('#ref').value = ''; render(); toast('Ticket added'); }
+    else toast('No booking found with ' + ref);
+  });
+})();
+</script>
+</body>
+</html>

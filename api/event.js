@@ -7,6 +7,7 @@ const supabase = createClient(
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-store');
 
   const { slug } = req.query;
   if (!slug) return res.status(400).json({ error: 'slug required' });
@@ -22,15 +23,21 @@ export default async function handler(req, res) {
 
   const { data: ticketTypes, error: ttErr } = await supabase
     .from('ticket_types')
-    .select('id, name, price, description, total_capacity, sold_count')
+    .select('id, name, price, compare_price, description, total_capacity, sold_count, valid_date, sale_starts, sale_ends')
     .eq('event_id', event.id)
     .eq('active', true)
     .order('sort_order', { ascending: true });
 
   if (ttErr) return res.status(500).json({ error: ttErr.message });
 
-  // Add availability to each ticket type
-  const types = ticketTypes.map(t => ({
+  // Only show ticket types that are on sale right now
+  const now = Date.now();
+  const onSale = ticketTypes.filter(t =>
+    (!t.sale_starts || new Date(t.sale_starts).getTime() <= now) &&
+    (!t.sale_ends || new Date(t.sale_ends).getTime() > now)
+  );
+
+  const types = onSale.map(({ sale_starts, ...t }) => ({
     ...t,
     available: t.total_capacity - t.sold_count,
     sold_out: t.total_capacity - t.sold_count <= 0

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06291A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Crect x='0' y='4' width='4' height='14' rx='2' fill='%23FFC21A'/%3E%3Crect x='6' y='0' width='4' height='22' rx='2' fill='%23FF2E7E'/%3E%3Crect x='12' y='6' width='4' height='10' rx='2' fill='%23FFC21A'/%3E%3Crect x='18' y='2' width='4' height='18' rx='2' fill='%230FA3A0'/%3E%3Crect x='24' y='7' width='4' height='8' rx='2' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/mt.css">
+<script>document.documentElement.classList.add('js')</script>
+<title>Sell tickets with mytikit.pk | For event organisers</title>
+<meta property="og:site_name" content="mytikit.pk">
+<meta property="og:title" content="mytikit.pk">
+<meta property="og:description" content="Concerts, festivals and comedy across Pakistan. Book in a minute, show your QR at the gate.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ticketing for festivals and events across Pakistan: QR entry, WhatsApp ticket delivery, guest lists and real-time sales.">
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="live"><span class="live-dot" aria-hidden="true"></span><span id="live-text">Tickets on sale now</span></span>
+    <nav class="topbar-links" aria-label="Secondary">
+      <a href="index.html#how">How it works</a>
+      <a href="organisers.html">Sell tickets with us</a>    </nav>
+  </div>
+</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="mytikit.pk home">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+      <span class="logo-word">mytikit<span>.pk</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#events" data-nav="events">Events</a>
+      <a href="organisers.html" data-nav="organisers" aria-current="page">For organisers</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn sm wallet-btn" href="my-tickets.html" data-nav="wallet">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+        My tickets
+        <span class="wallet-count" aria-label="saved tickets"></span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="jhalar" aria-hidden="true"></div>
+
+<main id="main">
+  <section class="org-hero on-ink">
+    <div class="wrap">
+      <div>
+        <h1 class="display painted" id="org-title">Clear the gate in one scan.</h1>
+        <p>mytikit sells your tickets, delivers them on WhatsApp, and scans them at the entrance. Built for crowds that all arrive at 7pm.</p>
+        <div class="hero-actions">
+          <a class="btn" id="talk" href="#contact">Talk to us</a>
+          <a class="btn ghost" href="#calc">Work out your numbers</a>
+        </div>
+      </div>
+      <div class="gate-demo" aria-label="Example gate scanning view">
+        <div class="gate-demo-head"><b>Gate 2, Beach View Park</b><span class="chip pink">Demo</span></div>
+        <div style="display:flex;align-items:end;gap:14px">
+          <div class="counter-big" id="in-count">1,284</div>
+          <div style="color:var(--on-ink-muted);padding-bottom:8px">people in<br>of 4,000 sold</div>
+        </div>
+        <div class="stock-bar" style="margin-top:14px;height:8px;background:var(--ink)"><i id="in-bar" style="width:32%;background:var(--yellow)"></i></div>
+        <div class="scan-feed" id="feed" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" style="--dur:36s">
+      <span class="ticker-item"><b>QR entry</b><i class="sep"></i></span><span class="ticker-item"><b>WhatsApp delivery</b><i class="sep"></i></span><span class="ticker-item"><b>Family and day passes</b><i class="sep"></i></span><span class="ticker-item"><b>Guest lists</b><i class="sep"></i></span><span class="ticker-item"><b>Live sales</b><i class="sep"></i></span><span class="ticker-item"><b>No cash at the gate</b><i class="sep"></i></span>
+      <span class="ticker-item"><b>QR entry</b><i class="sep"></i></span><span class="ticker-item"><b>WhatsApp delivery</b><i class="sep"></i></span><span class="ticker-item"><b>Family and day passes</b><i class="sep"></i></span><span class="ticker-item"><b>Guest lists</b><i class="sep"></i></span><span class="ticker-item"><b>Live sales</b><i class="sep"></i></span><span class="ticker-item"><b>No cash at the gate</b><i class="sep"></i></span>
+    </div>
+  </div>
+
+  <section class="section mint" aria-labelledby="f-h">
+    <div class="wrap">
+      <div class="section-head"><div><h2 class="h2" id="f-h">What you get</h2><p>Everything a food festival or concert needs, from the first ticket to the last scan.</p></div></div>
+      <div class="feature-grid">
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg></div><h3>QR entry on any scanner</h3><p>Works with 2D barcode scanners and phone cameras. Each QR opens the gate once, and a copied ticket is flagged the moment it's scanned again.</p></div>
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h3>Tickets on WhatsApp</h3><p>Buyers get their QR on WhatsApp and email, plus a ticket wallet on their phone. Fewer "I can't find my ticket" moments at the gate.</p></div>
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.3 1-4 3-4s3 1.7 3 4"/></svg></div><h3>Passes that fit festivals</h3><p>Day passes, family passes, all-weekend passes and free entry for kids, each with its own price and limit.</p></div>
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Guest lists and invitations</h3><p>Send sponsor, media and VIP passes from the same system, so every guest is scanned and counted at the same gate.</p></div>
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20h18M6 16V10M11 16V5M16 16v-8M21 16v-3"/></svg></div><h3>Sales as they happen</h3><p>See tickets sold by type and by day, and how many people are inside, without waiting for a spreadsheet at midnight.</p></div>
+        <div class="feature"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>No overselling</h3><p>Tickets are held for 10 minutes while a buyer pays, then released. Your limits are never crossed, even on launch day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calc" aria-labelledby="c-h">
+    <div class="wrap fee-calc">
+      <div>
+        <h2 class="h2" id="c-h">Your ticket price stays your ticket price</h2>
+        <p class="lede" style="margin-top:12px">Buyers pay a 2.5% service fee on top at checkout. Move the sliders to see what a festival weekend looks like.</p>
+      </div>
+      <div class="calc">
+        <label for="c-qty"><span>Tickets sold</span><output id="o-qty" class="tabnum">8,000</output></label>
+        <input id="c-qty" type="range" min="500" max="50000" step="500" value="8000">
+        <label for="c-price"><span>Average ticket price</span><output id="o-price" class="tabnum">Rs. 1,500</output></label>
+        <input id="c-price" type="range" min="500" max="10000" step="100" value="1500">
+        <div class="calc-out">
+          <div><span>Ticket sales at face value</span><span class="big tabnum" id="o-gross">Rs. 12,000,000</span></div>
+          <div class="muted"><span>Service fee paid by buyers</span><span class="tabnum" id="o-fee">Rs. 300,000</span></div>
+          <div class="muted small"><span>Payout schedule and terms are agreed per event.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mint" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="section-head"><div><h2 class="h2" id="cmp-h">Compared with paper and cash at the gate</h2></div></div>
+      <div style="overflow-x:auto">
+        <table class="compare">
+          <thead><tr><th scope="col">At your event</th><th scope="col">mytikit</th><th scope="col">Paper tickets and gate sales</th></tr></thead>
+          <tbody>
+            <tr><td>Fake or copied tickets</td><td><span class="yes">Blocked</span>, each QR works once</td><td>Hard to spot in a rush</td></tr>
+            <tr><td>Groups at the entrance</td><td>One scan admits the whole booking</td><td>Count and tear each ticket</td></tr>
+            <tr><td>Knowing who's inside</td><td>Live headcount per gate</td><td>Estimated at the end of the night</td></tr>
+            <tr><td>Cash at the gate</td><td><span class="yes">None</span></td><td>Cash boxes, change and reconciliation</td></tr>
+            <tr><td>Reaching buyers next year</td><td>Phone and email on every booking</td><td>No record</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="org-band" id="contact" aria-labelledby="ct-h">
+    <div class="wrap">
+      <div>
+        <h2 id="ct-h" class="display">Planning something for this season?</h2>
+        <p>Tell us the event, dates and expected crowd. We'll set up a test event you can try on your own phone before you decide.</p>
+      </div>
+      <a class="btn ink" id="talk2" href="#">Message us on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html" aria-label="mytikit.pk home">
+          <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="4" width="4" height="14" rx="2"/><rect x="6" y="0" width="4" height="22" rx="2"/><rect x="12" y="6" width="4" height="10" rx="2"/><rect x="18" y="2" width="4" height="18" rx="2"/><rect x="24" y="7" width="4" height="8" rx="2"/></svg>
+          <span class="logo-word">mytikit<span>.pk</span></span>
+        </a>
+        <p style="margin-top:12px;max-width:40ch">Book it. Show your QR. Walk in.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#events">Events</a>
+      <a href="my-tickets.html">My tickets</a>
+      <a href="organisers.html">For organisers</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">
+      <span>&copy; <span id="year">2026</span> mytikit.pk</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/mt.js"></script>
+<script>
+(function () {
+  const { $, rs, CONFIG, reduced } = MT;
+
+  // Contact links
+  const msg = encodeURIComponent('Hi mytikit, I\'d like to sell tickets for my event.');
+  const href = CONFIG.salesWhatsApp ? `https://wa.me/${CONFIG.salesWhatsApp}?text=${msg}` : `mailto:${CONFIG.salesEmail}?subject=${encodeURIComponent('Selling tickets with mytikit')}`;
+  $('#talk2').href = href; if (!CONFIG.salesWhatsApp) $('#talk2').textContent = 'Email us';
+  $('#talk2').target = CONFIG.salesWhatsApp ? '_blank' : '';
+
+  // Fee calculator
+  const q = $('#c-qty'), p = $('#c-price');
+  function calc() {
+    const n = +q.value, price = +p.value, gross = n * price;
+    $('#o-qty').textContent = n.toLocaleString('en-PK');
+    $('#o-price').textContent = rs(price);
+    $('#o-gross').textContent = rs(gross);
+    $('#o-fee').textContent = rs(gross * CONFIG.feeRate);
+  }
+  q.addEventListener('input', calc); p.addEventListener('input', calc); calc();
+
+  // Demo gate feed (illustrative)
+  const passes = [['Day pass', 1], ['Family pass', 4], ['Day pass', 1], ['All-weekend pass', 1], ['Day pass', 2], ['Sponsor guest', 1]];
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const rid = () => 'MYT-' + Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  let inside = 1284; const sold = 4000;
+  const feed = $('#feed');
+  function row(initial) {
+    const dup = !initial && Math.random() < .08;
+    const [name, n] = passes[Math.floor(Math.random() * passes.length)];
+    const el = document.createElement('div'); el.className = 'scan-row';
+    el.innerHTML = `<span>${rid()}</span><span>${name}${n > 1 ? `, ${n} people` : ''}</span>` + (dup ? '<span class="no">Already used</span>' : '<span class="ok">In</span>');
+    if (initial) el.style.animation = 'none';
+    feed.prepend(el); while (feed.children.length > 6) feed.lastChild.remove();
+    if (!dup && !initial) {
+      inside = Math.min(sold, inside + n);
+      $('#in-count').textContent = inside.toLocaleString('en-PK');
+      $('#in-bar').style.width = (inside / sold * 100) + '%';
+    }
+  }
+  for (let i = 0; i < 5; i++) row(true);
+  if (!reduced) {
+    let iv = null;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !iv) iv = setInterval(() => row(false), 1400);
+      else if (!e.isIntersecting && iv) { clearInterval(iv); iv = null; }
+    });
+    io.observe(feed);
+  }
+})();
+</script>
+</body>
+</html>
