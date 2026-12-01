@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06291A">
 <title>Gate scanner | mytikit.pk</title>
 <style>
-  :root { --ink:#06291A; --yellow:#FFC21A; --pink:#FF2E7E; --teal:#0FA3A0; --red:#E63B2E; --paper:#FFF8EA; }
+  :root { --ink:#06291A; --yellow:#FFC21A; --pink:#FF2E7E; --teal:#0FA3A0; --red:#E63B2E; --paper:#FFF8EA; --green:#2BD17E; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
   body { background: var(--ink); color: #fff; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; gap: 12px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 8px; gap: 12px; }
   header b { font-size: 18px; }
   header b span { color: var(--yellow); }
   .meta { font-size: 13px; opacity: .75; text-align: right; }
@@ -19,17 +20,23 @@
   .btn { background: var(--yellow); color: var(--ink); border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 800; font-size: 17px; cursor: pointer; min-height: 48px; }
   .btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
   .btn.sm { padding: 8px 12px; min-height: 36px; font-size: 14px; }
-  main { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; max-width: 640px; width: 100%; margin: 0 auto; }
-  .cam { position: relative; background: #000; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; }
+  main { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 0 16px 140px; max-width: 640px; width: 100%; margin: 0 auto; }
+  .status { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; background: rgba(255,255,255,.07); border-radius: 12px; padding: 8px 12px; }
+  .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+  .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(43,209,126,.25); }
+  .dot.off { color: #FFB4AC; } .dot.off::before { background: var(--red); box-shadow: 0 0 0 3px rgba(230,59,46,.3); }
+  .status .warn { color: var(--yellow); font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .cam { position: relative; background: #000; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; transition: aspect-ratio .2s; }
+  .cam.small { aspect-ratio: 16/7; }
   .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cam .frame { position: absolute; inset: 18%; border: 4px solid var(--yellow); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
+  .cam .frame { position: absolute; inset: 14% 22%; border: 4px solid var(--yellow); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
   .cam .off { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; }
   .manual { display: flex; gap: 8px; }
   .manual input { flex: 1; min-width: 0; padding: 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
   .hint { font-size: 13px; opacity: .7; }
-  .result { border-radius: 16px; padding: 18px; color: var(--ink); background: #fff; display: none; }
+  .result { border-radius: 16px; padding: 18px; color: var(--ink); background: #fff; display: none; scroll-margin-bottom: 120px; }
   .result.show { display: block; }
-  .result.ok { background: #2BD17E; }
+  .result.ok { background: var(--green); }
   .result.warn { background: var(--yellow); }
   .result.bad { background: var(--red); color: #fff; }
   .result h2 { font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -.01em; }
@@ -37,27 +44,37 @@
   .result ul { list-style: none; margin-top: 12px; display: grid; gap: 4px; font-size: 17px; font-weight: 600; }
   .result li span { display: inline-block; min-width: 64px; font-size: 13px; font-weight: 800; text-transform: uppercase; opacity: .75; }
   .result .small { margin-top: 10px; font-size: 13px; opacity: .8; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.18); margin-left: 8px; vertical-align: middle; letter-spacing: .04em; }
   .pin { margin: auto; width: 100%; max-width: 360px; display: grid; gap: 12px; text-align: center; padding: 24px 16px; }
   .pin input { padding: 16px; border-radius: 12px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 22px; text-align: center; letter-spacing: .2em; }
   .err { color: #FFB4AC; font-weight: 700; min-height: 1.4em; }
-  .count { font-size: 13px; opacity: .75; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .log { background: rgba(255,255,255,.07); border-radius: 12px; padding: 12px; font-size: 14px; }
+  .log h3 { font-size: 15px; margin-bottom: 6px; }
+  .log div { padding: 4px 0; border-top: 1px solid rgba(255,255,255,.08); }
 </style>
 </head>
 <body>
 <header>
   <b>mytikit<span>.pk</span> gate</b>
-  <div class="meta"><div id="today"></div><div class="count" id="count"></div></div>
+  <div class="meta"><div id="today"></div><div id="count"></div></div>
 </header>
 
 <section class="pin" id="pin-view" hidden>
   <h1 style="font-size:24px">Enter gate PIN</h1>
-  <p class="hint">Ask the event manager for today's PIN. You enter it once on this phone.</p>
+  <p class="hint">Ask the event manager for the PIN. You enter it once on this phone.</p>
   <input id="pin" type="password" inputmode="text" autocomplete="off" aria-label="Gate PIN">
   <button class="btn" id="pin-go">Start scanning</button>
   <div class="err" id="pin-err" role="alert"></div>
 </section>
 
 <main id="scan-view" hidden>
+  <div class="status" role="status">
+    <span class="dot" id="net">Online</span>
+    <span id="list">No offline list yet</span>
+    <span id="queue"></span>
+    <span class="warn" id="dupes" hidden></span>
+  </div>
   <div class="cam" id="cam">
     <video id="video" playsinline muted></video>
     <div class="frame" aria-hidden="true"></div>
@@ -67,9 +84,13 @@
     <input id="code" placeholder="Type or scan ref" aria-label="Booking reference" autocapitalize="characters" spellcheck="false">
     <button class="btn" type="submit">Check</button>
   </form>
-  <p class="hint">Works with the phone camera or a USB/Bluetooth 2D scanner (keep the cursor in the box).</p>
-  <div class="result" id="result" role="status" aria-live="assertive"></div>
-  <button class="btn ghost sm" id="lock" type="button" style="align-self:flex-start">Lock this phone</button>
+  <p class="hint">Works with the phone camera or a USB/Bluetooth 2D scanner (keep the cursor in the box). Keeps working without internet once today's list is downloaded.</p>
+  <div class="result" id="result" aria-live="assertive"></div>
+  <div class="log" id="dupe-log" hidden></div>
+  <div class="row">
+    <button class="btn ghost sm" id="refresh" type="button">Download today's list</button>
+    <button class="btn ghost sm" id="lock" type="button">Lock this phone</button>
+  </div>
 </main>
 
 <canvas id="canvas" hidden></canvas>
@@ -79,22 +100,131 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const PKEY = 'mytikit.gatePin';
+  const API = '/api/scan-ticket';
+  const SYNC_MS = 15000, FULL_REFRESH_MS = 10 * 60 * 1000, TIMEOUT_MS = 5000;
   let pin = localStorage.getItem(PKEY) || '';
   let stream = null, busy = false, last = { code: '', at: 0 }, admitted = 0;
+  let online = navigator.onLine !== false;
+  let list = null;           // { date, at, since, map: { REF: ticket } }
+  let queue = [];            // check-ins made offline, waiting to upload: [{ r, at }]
+  let dupes = [];            // possible double entries reported by the server
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const day = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
   const time = iso => new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  const todayKHI = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
 
   $('#today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
 
-  function show(view) {
-    $('#pin-view').hidden = view !== 'pin';
-    $('#scan-view').hidden = view !== 'scan';
-    if (view === 'scan') setTimeout(() => $('#code').focus(), 50);
-    if (view === 'pin') setTimeout(() => $('#pin').focus(), 50);
+  /* ---------- storage (IndexedDB, falls back to memory) ---------- */
+  const db = (() => {
+    let p = null;
+    const open = () => p || (p = new Promise((res, rej) => {
+      const r = indexedDB.open('mytikit-gate', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+    const tx = (mode, fn) => open().then(d => new Promise((res, rej) => {
+      const t = d.transaction('kv', mode); const s = t.objectStore('kv'); const out = fn(s);
+      t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error);
+    }));
+    return {
+      get: k => tx('readonly', s => s.get(k)).catch(() => undefined),
+      set: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => {}),
+      del: k => tx('readwrite', s => s.delete(k)).catch(() => {})
+    };
+  })();
+
+  /* ---------- status bar ---------- */
+  function setOnline(v) { online = v; paintStatus(); }
+  function paintStatus() {
+    const n = $('#net'); n.textContent = online ? 'Online' : 'Offline'; n.className = 'dot' + (online ? '' : ' off');
+    if (list && list.date === todayKHI()) {
+      $('#list').textContent = `Today's list: ${Object.keys(list.map).length} tickets, updated ${time(list.at)}`;
+    } else {
+      $('#list').textContent = online ? 'Downloading today\'s list…' : 'No list for today on this phone';
+    }
+    $('#queue').textContent = queue.length ? `${queue.length} check-in${queue.length > 1 ? 's' : ''} waiting to sync` : '';
+    const d = $('#dupes'); d.hidden = !dupes.length; d.textContent = `${dupes.length} possible double entr${dupes.length > 1 ? 'ies' : 'y'}`;
+    $('#count').textContent = admitted ? `${admitted} admitted on this phone` : '';
+  }
+  $('#dupes').addEventListener('click', () => {
+    const l = $('#dupe-log'); l.hidden = !l.hidden;
+    l.innerHTML = '<h3>Possible double entries</h3><p class="hint" style="margin-bottom:6px">Same ticket admitted at two gates while one was offline.</p>' +
+      dupes.map(x => `<div>${esc(x.r)}: first in ${esc(time(x.first))}, again at ${esc(time(x.again))}</div>`).join('');
+  });
+
+  /* ---------- network helpers ---------- */
+  async function call(payload) {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ pin }, payload)), signal: ctrl.signal, cache: 'no-store' });
+      const d = await res.json().catch(() => ({}));
+      setOnline(true);
+      if (res.status === 401) { forceRelock('PIN not accepted. Enter it again.'); throw Object.assign(new Error('pin'), { pin: true }); }
+      if (!res.ok) throw Object.assign(new Error(d.error || 'Server error'), { server: true });
+      return d;
+    } catch (e) {
+      if (!e.pin && !e.server) setOnline(false);
+      throw e;
+    } finally { clearTimeout(t); }
   }
 
+  /* ---------- offline list ---------- */
+  async function loadSaved() {
+    list = await db.get('list') || null;
+    queue = await db.get('queue') || [];
+    dupes = await db.get('dupes') || [];
+    if (list && list.date !== todayKHI()) list = null;
+    paintStatus();
+  }
+  async function saveList() { if (list) await db.set('list', list); }
+  async function saveQueue() { await db.set('queue', queue); }
+
+  async function downloadList(manual) {
+    const date = todayKHI();
+    const btn = $('#refresh');
+    if (manual) { btn.disabled = true; btn.textContent = 'Downloading…'; }
+    try {
+      const d = await call({ action: 'manifest', date });
+      const map = {};
+      for (const t of d.tickets || []) map[t.r] = t;
+      // keep this phone's own offline check-ins that haven't reached the server yet
+      for (const q of queue) if (map[q.r] && !map[q.r].c) map[q.r].c = q.at;
+      list = { date, at: d.at, since: d.at, map };
+      await saveList();
+      if (manual) btn.textContent = `Downloaded ${Object.keys(map).length} tickets`;
+    } catch (e) {
+      if (manual) btn.textContent = e.pin ? 'Wrong PIN' : 'No connection, try again';
+    } finally {
+      paintStatus();
+      if (manual) setTimeout(() => { btn.disabled = false; btn.textContent = "Download today's list"; }, 2500);
+    }
+  }
+
+  let syncing = false;
+  async function sync() {
+    if (!pin || syncing) return;
+    syncing = true;
+    try {
+      if (!list || list.date !== todayKHI() || Date.now() - Date.parse(list.at) > FULL_REFRESH_MS) await downloadList(false);
+      if (queue.length) {
+        const batch = queue.slice(0, 200);
+        const r = await call({ action: 'push', checkins: batch });
+        queue = queue.slice(batch.length); await saveQueue();
+        if (r.conflicts && r.conflicts.length) { dupes = dupes.concat(r.conflicts); await db.set('dupes', dupes); }
+      }
+      if (list) {
+        const u = await call({ action: 'updates', date: list.date, since: list.since });
+        for (const c of u.checkins || []) if (list.map[c.r] && !list.map[c.r].c) list.map[c.r].c = c.c;
+        list.since = u.now || list.since; await saveList();
+      }
+    } catch (e) { /* offline: try again next round */ }
+    finally { syncing = false; }
+    paintStatus();
+  }
+
+  /* ---------- results ---------- */
   function feedback(kind) {
     try {
       if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 80 : [200, 80, 200]);
@@ -104,28 +234,27 @@
       g.gain.value = .15; o.start(); o.stop(a.currentTime + (kind === 'ok' ? .12 : .35));
     } catch (e) {}
   }
-
-  function people(list) {
-    if (!list || !list.length) return '';
-    const w = list.filter(a => a.gender === 'female').length, m = list.filter(a => a.gender === 'male').length;
+  function people(listA) {
+    if (!listA || !listA.length) return '';
+    const w = listA.filter(a => a.gender === 'female').length, m = listA.filter(a => a.gender === 'male').length;
     const parts = [];
     if (w) parts.push(`${w} ${w === 1 ? 'woman' : 'women'}`);
     if (m) parts.push(`${m} ${m === 1 ? 'man' : 'men'}`);
-    return `<ul>${list.map(a => `<li><span>${esc(a.gender || '')}</span>${esc(a.name)}</li>`).join('')}</ul><p class="small">${parts.join(', ')}</p>`;
+    return `<ul>${listA.map(a => `<li><span>${esc(a.gender || '')}</span>${esc(a.name)}</li>`).join('')}</ul><p class="small">${parts.join(', ')}</p>`;
   }
-
-  function render(d) {
+  function render(d, offline) {
     const r = $('#result');
     let cls = 'bad', html = '';
+    const tag = offline ? '<span class="tag">OFFLINE</span>' : '';
     const ref = `<p class="small">${esc(d.ref || '')}${d.event ? ' · ' + esc(d.event) : ''}${d.passes && d.passes.length ? ' · ' + esc(d.passes.join(', ')) : ''}</p>`;
     switch (d.result) {
       case 'ok':
         cls = 'ok'; admitted += d.qty || 0;
-        html = `<h2>ADMIT ${d.qty}</h2><p class="sub">${esc(d.name)}</p>${people(d.attendees)}${ref}`;
+        html = `<h2>ADMIT ${d.qty}${tag}</h2><p class="sub">${esc(d.name)}</p>${people(d.attendees)}${ref}`;
         break;
       case 'already':
         cls = 'warn';
-        html = `<h2>ALREADY IN</h2><p class="sub">Checked in at ${esc(time(d.checked_in_at))}. Do not admit again.</p>${people(d.attendees)}${ref}`;
+        html = `<h2>ALREADY IN${tag}</h2><p class="sub">Checked in at ${esc(time(d.checked_in_at))}. Do not admit again.</p>${people(d.attendees)}${ref}`;
         break;
       case 'wrong_day':
         html = `<h2>WRONG DAY</h2><p class="sub">This pass is for ${esc((d.valid_dates || []).map(day).join(', '))}.</p>${ref}`;
@@ -136,39 +265,60 @@
       case 'invalid':
         html = `<h2>NOT FOUND</h2><p class="sub">No booking with this code. Check the reference or send to the help desk.</p>${ref}`;
         break;
+      case 'offline_missing':
+        html = `<h2>NOT ON TODAY'S LIST${tag}</h2><p class="sub">Not a paid ticket for today on this phone's list. Send to the help desk.</p>${ref}`;
+        break;
+      case 'no_list':
+        html = `<h2>NO CONNECTION</h2><p class="sub">This phone has no offline list for today. Connect to the internet and tap "Download today's list".</p>`;
+        break;
       default:
         html = `<h2>ERROR</h2><p class="sub">${esc(d.error || 'Something went wrong. Try again.')}</p>`;
     }
     r.className = 'result show ' + cls; r.innerHTML = html;
-    $('#count').textContent = admitted ? `${admitted} admitted on this phone` : '';
+    $('#cam').classList.add('small');
+    requestAnimationFrame(() => r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    paintStatus();
     feedback(cls === 'ok' ? 'ok' : 'bad');
   }
 
+  function checkOffline(ref) {
+    if (!list || list.date !== todayKHI()) return render({ result: 'no_list' }, true);
+    const t = list.map[ref];
+    if (!t) return render({ result: 'offline_missing', ref }, true);
+    const base = { ref, name: t.n, qty: t.q, attendees: t.a, event: t.e, passes: t.p };
+    if (t.c) return render(Object.assign(base, { result: 'already', checked_in_at: t.c }), true);
+    t.c = new Date().toISOString();
+    queue.push({ r: ref, at: t.c });
+    saveList(); saveQueue();
+    render(Object.assign(base, { result: 'ok' }), true);
+  }
+
   async function check(code) {
-    code = String(code || '').trim();
+    code = String(code || '').trim().toUpperCase();
     if (!code || busy) return;
-    if (code === last.code && Date.now() - last.at < 4000) return;
-    last = { code, at: Date.now() };
+    const m = code.match(/MYT-[A-Z0-9]{6}/); const ref = m ? m[0] : code;
+    if (ref === last.code && Date.now() - last.at < 4000) return;
+    last = { code: ref, at: Date.now() };
     busy = true;
     const r = $('#result'); r.className = 'result show'; r.innerHTML = '<h2>Checking…</h2>';
     try {
-      const res = await fetch('/api/scan-ticket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, pin }) });
-      const d = await res.json().catch(() => ({}));
-      if (res.status === 401) { last = { code: '', at: 0 }; $('#result').className = 'result'; localStorage.removeItem(PKEY); pin = ''; stopCam(); show('pin'); $('#pin-err').textContent = 'PIN not accepted. Enter it again.'; return; }
-      if (!res.ok) return render({ result: 'error', error: d.error });
-      render(d);
+      if (!online && list) { checkOffline(ref); return; }
+      const d = await call({ code: ref });
+      if (list && list.map[ref] && (d.result === 'ok' || d.result === 'already') && !list.map[ref].c) { list.map[ref].c = d.checked_in_at || new Date().toISOString(); saveList(); }
+      render(d, false);
     } catch (e) {
-      render({ result: 'error', error: 'No connection. Check internet and scan again.' });
-      last = { code: '', at: 0 };
+      if (e.pin) return;
+      if (e.server) { render({ result: 'error', error: e.message }, false); last = { code: '', at: 0 }; return; }
+      checkOffline(ref);
     } finally {
       busy = false;
-      $('#code').value = ''; $('#code').focus();
+      $('#code').value = ''; $('#code').focus({ preventScroll: true });
     }
   }
 
   $('#manual').addEventListener('submit', e => { e.preventDefault(); check($('#code').value); });
 
-  // Camera
+  /* ---------- camera ---------- */
   const video = $('#video'), canvas = $('#canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
   async function startCam() {
     try {
@@ -196,18 +346,47 @@
     requestAnimationFrame(tick);
   }
   $('#cam-start').addEventListener('click', startCam);
+  $('#cam').addEventListener('click', () => $('#cam').classList.remove('small'));
 
-  // PIN
+  /* ---------- PIN / lock ---------- */
+  function show(view) {
+    $('#pin-view').hidden = view !== 'pin';
+    $('#scan-view').hidden = view !== 'scan';
+    if (view === 'scan') setTimeout(() => $('#code').focus({ preventScroll: true }), 50);
+    if (view === 'pin') setTimeout(() => $('#pin').focus(), 50);
+  }
+  function forceRelock(msg) {
+    localStorage.removeItem(PKEY); pin = ''; stopCam(); last = { code: '', at: 0 };
+    $('#result').className = 'result'; show('pin'); $('#pin-err').textContent = msg || '';
+  }
+  async function unlock(v) {
+    pin = v; localStorage.setItem(PKEY, v);
+    show('scan'); startCam(); await loadSaved(); sync();
+  }
   $('#pin-go').addEventListener('click', () => {
     const v = $('#pin').value.trim();
     if (!v) { $('#pin-err').textContent = 'Enter the PIN.'; return; }
-    pin = v; localStorage.setItem(PKEY, v); $('#pin-err').textContent = ''; $('#pin').value = '';
-    show('scan'); startCam();
+    $('#pin-err').textContent = ''; $('#pin').value = '';
+    unlock(v);
   });
   $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pin-go').click(); });
-  $('#lock').addEventListener('click', () => { localStorage.removeItem(PKEY); pin = ''; stopCam(); $('#result').className = 'result'; show('pin'); });
+  $('#lock').addEventListener('click', async () => {
+    // the ticket list is removed from the phone; unsynced check-ins are kept and sent after the next unlock
+    await db.del('list'); list = null; forceRelock('');
+  });
+  $('#refresh').addEventListener('click', () => downloadList(true));
 
-  if (pin) { show('scan'); startCam(); } else show('pin');
+  window.addEventListener('online', () => { setOnline(true); sync(); });
+  window.addEventListener('offline', () => setOnline(false));
+  setInterval(sync, SYNC_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+
+  // keep this page available with no internet
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('gate-sw.js', { scope: './gate-tickets.html' }).catch(() => {});
+
+  window.__gate = { state: () => ({ online, queue: queue.slice(), dupes: dupes.slice(), listCount: list ? Object.keys(list.map).length : 0, listDate: list && list.date }), sync };
+
+  if (pin) unlock(pin); else show('pin');
 })();
 </script>
 </body>
